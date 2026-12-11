@@ -134,7 +134,7 @@ function Peticion({ request, onChange, onError }) {
             onClick={borrar}
             onBlur={() => setConfirmando(false)}
             disabled={saving}
-            title="Borrar la peticion y sus datos"
+            title="Borrar la petición y sus datos"
             className={clsx(
               'inline-flex items-center gap-1.5 rounded-xl px-2.5 py-2 text-[12.5px] font-bold transition',
               confirmando ? 'bg-rose-600 text-white' : 'text-ink/40 hover:bg-rose-50 hover:text-rose-600',

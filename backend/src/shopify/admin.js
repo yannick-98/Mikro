@@ -30,7 +30,7 @@ export async function adminGraphql(shopDomain, query, variables = {}) {
   })
 
   if (res.status === 429) {
-    throw new ShopifyApiError('Shopify esta limitando las peticiones, reintenta en unos segundos', { status: 429 })
+    throw new ShopifyApiError('Shopify está limitando las peticiones, reintenta en unos segundos', { status: 429 })
   }
 
   const body = await res.json().catch(() => ({}))
@@ -55,7 +55,7 @@ export async function adminGraphql(shopDomain, query, variables = {}) {
  * vacio. Sin esto, una creacion fallida parece correcta hasta que alguien se
  * pregunta por que no hay descuento.
  */
-export function throwOnUserErrors(result, label = 'La operacion') {
+export function throwOnUserErrors(result, label = 'La operación') {
   const errors = result?.userErrors || []
   if (errors.length) {
     throw new ShopifyApiError(`${label}: ${errors.map((e) => e.message).join('; ')}`, {

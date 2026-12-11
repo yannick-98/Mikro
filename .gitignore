@@ -8,3 +8,4 @@ dist/
 .netlify
 .env.live
 backend/.env.live
+.env.supabase.bak

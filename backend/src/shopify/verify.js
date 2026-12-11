@@ -66,7 +66,7 @@ export function querySignatureValid(query = {}, secret = shopifyEnv().apiSecret)
  */
 export function verifySessionToken(token) {
   const { apiKey, apiSecret } = shopifyEnv()
-  if (!apiSecret || !apiKey) throw new Error('La app de Shopify no esta configurada')
+  if (!apiSecret || !apiKey) throw new Error('La app de Shopify no está configurada')
 
   // clockTolerance: los tokens duran alrededor de un minuto y el reloj de una
   // funcion serverless no siempre coincide al segundo con el de Shopify.
@@ -76,7 +76,7 @@ export function verifySessionToken(token) {
   if (!audience.includes(apiKey)) throw new Error('El token no es para esta app')
 
   const shop = toShopDomain(payload.dest)
-  if (!shop) throw new Error('El token no indica una tienda valida')
+  if (!shop) throw new Error('El token no indica una tienda válida')
 
   // iss y dest tienen que hablar de la misma tienda.
   const issuer = toShopDomain(payload.iss)

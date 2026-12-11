@@ -49,15 +49,15 @@ export function toStorePath(value, hosts = []) {
     try {
       url = new URL(bruto)
     } catch {
-      throw new Error('Ese enlace no es una direccion valida')
+      throw new Error('Ese enlace no es una dirección válida')
     }
     const host = url.host.toLowerCase().replace(/^www\./, '')
     if (!permitidos.includes(host)) {
-      throw new Error('El enlace tiene que apuntar a una pagina de tu propia tienda')
+      throw new Error('El enlace tiene que apuntar a una página de tu propia tienda')
     }
   } else if (bruto.startsWith('//')) {
     // "//otrositio.com/x" es una URL con el esquema heredado, no una ruta.
-    throw new Error('El enlace tiene que apuntar a una pagina de tu propia tienda')
+    throw new Error('El enlace tiene que apuntar a una página de tu propia tienda')
   } else {
     url = new URL(bruto.startsWith('/') ? bruto : `/${bruto}`, 'https://tienda.invalid')
   }

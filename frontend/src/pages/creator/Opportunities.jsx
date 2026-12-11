@@ -34,7 +34,7 @@ function ApplyModal({ campaign, onClose, onDone }) {
   }
 
   return (
-    <Modal open={!!campaign} onClose={onClose} title="Postularme a la campana">
+    <Modal open={!!campaign} onClose={onClose} title="Postularme a la campaña">
       {campaign ? (
         <form onSubmit={submit} className="space-y-4">
           <div className="rounded-2xl bg-black/[0.03] p-4">
@@ -69,8 +69,8 @@ function ApplyModal({ campaign, onClose, onDone }) {
           <div className={campaign.oferta?.payModel === 'VARIABLE' ? 'hidden' : undefined}>
             <label className="label">
               {campaign.oferta?.payModel === 'FIXED_VARIABLE'
-                ? 'Tu importe fijo para esta campana (EUR)'
-                : 'Tu tarifa para esta campana (EUR)'}
+                ? 'Tu importe fijo para esta campaña (EUR)'
+                : 'Tu tarifa para esta campaña (EUR)'}
             </label>
             <input
               required
@@ -81,7 +81,7 @@ function ApplyModal({ campaign, onClose, onDone }) {
               className="field"
             />
             <p className="mt-1.5 text-[12px] text-ink/45">
-              Recibiras {formatEuro(Math.round(Number(fee) * 0.88))} despues de la comision del 12%.
+              Recibirás {formatEuro(Math.round(Number(fee) * 0.88))} después de la comisión del 12%.
             </p>
             {/* Aqui es donde el creador decide su precio, y donde hoy se
                 malvende por no saber lo que cobran los demas. */}
@@ -95,7 +95,7 @@ function ApplyModal({ campaign, onClose, onDone }) {
               value={message}
               onChange={(e) => setMessage(e.target.value)}
               className="field resize-none"
-              placeholder="Cuentale a la marca por que tu audiencia le interesa y que idea tienes para el contenido. Las candidaturas con propuesta concreta se aceptan mucho mas."
+              placeholder="Cuéntale a la marca por qué tu audiencia le interesa y qué idea tienes para el contenido. Las candidaturas con propuesta concreta se aceptan mucho más."
             />
           </div>
 
@@ -125,7 +125,7 @@ export default function Opportunities() {
   return (
     <DashboardShell
       title="Oportunidades"
-      subtitle="Campanas abiertas ordenadas por lo bien que encajan contigo."
+      subtitle="Campañas abiertas ordenadas por lo bien que encajan contigo."
       nav={CREATOR_NAV}
     >
       <div className="mb-5 flex flex-wrap gap-1.5">
@@ -155,8 +155,8 @@ export default function Opportunities() {
       ) : items.length === 0 ? (
         <EmptyState
           icon={Briefcase}
-          title="No hay campanas abiertas con ese filtro"
-          description="Prueba a quitar el filtro de categoria. Publicamos campanas nuevas cada semana."
+          title="No hay campañas abiertas con ese filtro"
+          description="Prueba a quitar el filtro de categoría. Publicamos campañas nuevas cada semana."
         />
       ) : (
         <div className="space-y-3">
@@ -187,7 +187,7 @@ export default function Opportunities() {
 
                   <div className="mt-3 flex flex-wrap items-center gap-x-4 gap-y-1.5 text-[12.5px] font-semibold text-ink/50">
                     <span>{c.category}</span>
-                    <span>{c.targetCity || 'Toda Espana'}</span>
+                    <span>{c.targetCity || 'Toda España'}</span>
                     <span>{c.deliverables.join(', ')}</span>
                     <span>
                       {formatFollowers(c.minFollowers)} – {formatFollowers(c.maxFollowers)} seguidores
@@ -299,7 +299,7 @@ export default function Opportunities() {
         onClose={() => setApplying(null)}
         onDone={() => {
           setApplying(null)
-          show.success('Candidatura enviada. La marca la vera en su panel.')
+          show.success('Candidatura enviada. La marca la verá en su panel.')
           reload()
         }}
       />

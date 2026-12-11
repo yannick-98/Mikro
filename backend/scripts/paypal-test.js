@@ -79,7 +79,7 @@ check('RETURNED tambien: el dinero ha vuelto', ESTADOS.RETURNED === 'FAILED')
 check('UNCLAIMED sigue pendiente, no fallido', ESTADOS.UNCLAIMED === 'PENDING')
 check('PENDING sigue pendiente', ESTADOS.PENDING === 'PENDING')
 check('un estado que no conocemos se queda pendiente', (ESTADOS.LO_QUE_SEA || 'PENDING') === 'PENDING')
-check('y hay un motivo que ensenar', /30 dias/.test(MOTIVOS.UNCLAIMED))
+check('y hay un motivo que ensenar', /30 días/.test(MOTIVOS.UNCLAIMED))
 check('para un correo sin cuenta tambien', /cuenta de PayPal/.test(MOTIVOS.RECEIVER_UNREGISTERED))
 
 // ---------------------------------------------------------------------------

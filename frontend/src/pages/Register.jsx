@@ -8,16 +8,16 @@ import { api } from '../api/client'
 
 const BENEFITS = {
   BRAND: [
-    'Publica campanas gratis, sin cuota mensual',
+    'Publica campañas gratis, sin cuota mensual',
     'Filtra por ciudad, nicho y engagement real',
-    'Paga solo cuando el contenido esta aprobado',
-    'Comision del 12%, sin letra pequena',
+    'Paga solo cuando el contenido está aprobado',
+    'Comisión del 12%, sin letra pequeña',
   ],
   CREATOR: [
     'Cobra por tu trabajo desde 60 euros',
-    'El dinero queda en garantia antes de grabar',
+    'El dinero queda en garantía antes de grabar',
     'Marcas locales que buscan tu nicho',
-    'Tu reputacion viaja contigo',
+    'Tu reputación viaja contigo',
   ],
 }
 
@@ -118,23 +118,23 @@ export default function Register() {
           <form onSubmit={submit} className="mt-6 space-y-4">
             <div>
               <label className="label">{role === 'BRAND' ? 'Nombre de contacto' : 'Tu nombre'}</label>
-              <input required value={form.name} onChange={set('name')} className="field" placeholder={role === 'BRAND' ? 'Marina Solis' : 'Marta Garcia'} />
+              <input required value={form.name} onChange={set('name')} className="field" placeholder={role === 'BRAND' ? 'Marina Solís' : 'Marta Garcia'} />
             </div>
 
             {role === 'BRAND' ? (
               <div className="grid gap-4 sm:grid-cols-2">
                 <div>
                   <label className="label">Empresa</label>
-                  <input value={form.companyName} onChange={set('companyName')} className="field" placeholder="Panaderia La Espiga" />
+                  <input value={form.companyName} onChange={set('companyName')} className="field" placeholder="Panadería La Espiga" />
                 </div>
                 <div>
                   <label className="label">Sector</label>
-                  <input value={form.sector} onChange={set('sector')} className="field" placeholder="Alimentacion" />
+                  <input value={form.sector} onChange={set('sector')} className="field" placeholder="Alimentación" />
                 </div>
               </div>
             ) : (
               <div>
-                <label className="label">Categoria principal</label>
+                <label className="label">Categoría principal</label>
                 <select value={form.category} onChange={set('category')} className="field">
                   {(facets?.categories || ['Lifestyle']).map((c) => (
                     <option key={c} value={c}>
@@ -162,7 +162,7 @@ export default function Register() {
             </div>
 
             <div>
-              <label className="label">Contrasena</label>
+              <label className="label">Contraseña</label>
               <input
                 required
                 type="password"
@@ -170,7 +170,7 @@ export default function Register() {
                 value={form.password}
                 onChange={set('password')}
                 className="field"
-                placeholder="Minimo 6 caracteres"
+                placeholder="Mínimo 6 caracteres"
               />
             </div>
 
@@ -197,9 +197,9 @@ export default function Register() {
           </form>
 
           <p className="mt-6 text-center text-[13.5px] text-ink/55">
-            Ya tienes cuenta?{' '}
+            ¿Ya tienes cuenta?{' '}
             <Link to="/entrar" className="font-bold text-brand-600 hover:text-brand-700">
-              Inicia sesion
+              Inicia sesión
             </Link>
           </p>
         </div>
@@ -213,7 +213,7 @@ export default function Register() {
             {role === 'BRAND' ? 'Para empresas' : 'Para creadores'}
           </p>
           <h2 className="mt-4 max-w-sm text-[34px] font-black leading-tight tracking-tight">
-            {role === 'BRAND' ? 'Publicidad que se nota, a precio de pyme.' : 'Tu comunidad vale dinero. Cobralo.'}
+            {role === 'BRAND' ? 'Publicidad que se nota, a precio de pyme.' : 'Tu comunidad vale dinero. Cóbralo.'}
           </h2>
           <ul className="mt-8 space-y-3.5">
             {BENEFITS[role].map((b) => (

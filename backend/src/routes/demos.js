@@ -16,7 +16,7 @@ const optionalText = (max) => z.string().trim().max(max).optional().or(z.literal
 const demoSchema = z.object({
   companyName: z.string().trim().min(2, 'Indica el nombre de tu empresa').max(120),
   contactName: z.string().trim().min(2, 'Indica tu nombre').max(120),
-  email: z.string().trim().email('Email no valido').max(160),
+  email: z.string().trim().email('Email no válido').max(160),
   phone: optionalText(40),
   website: optionalText(160),
   sector: optionalText(80),
@@ -124,7 +124,7 @@ router.patch(
       req.body,
     )
     const existing = await prisma.demoRequest.findUnique({ where: { id: req.params.id } })
-    if (!existing) throw notFound('Esa peticion no existe')
+    if (!existing) throw notFound('Esa petición no existe')
 
     const request = await prisma.demoRequest.update({
       where: { id: req.params.id },
@@ -148,7 +148,7 @@ router.delete(
   requireRole('ADMIN'),
   asyncHandler(async (req, res) => {
     const existing = await prisma.demoRequest.findUnique({ where: { id: req.params.id } })
-    if (!existing) throw notFound('Esa peticion no existe')
+    if (!existing) throw notFound('Esa petición no existe')
     await prisma.demoRequest.delete({ where: { id: req.params.id } })
     res.json({ ok: true, id: req.params.id })
   }),

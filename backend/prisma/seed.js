@@ -256,11 +256,11 @@ function buildCreator(index) {
   const igEngagement = hero ? hero.ig[1] : Number((decimal(2.4, 8.2) * sizeFactor).toFixed(1))
 
   const accounts = [
-    { platform: 'instagram', handle: `@${handle}`, followers: igFollowers, engagement: Math.min(igEngagement, 12), avgViews: Math.round(igFollowers * decimal(0.3, 0.9, 2)), url: `https://instagram.com/${handle}` },
+    { platform: 'instagram', handle, followers: igFollowers, engagement: Math.min(igEngagement, 12), avgViews: Math.round(igFollowers * decimal(0.3, 0.9, 2)), url: `https://instagram.com/${handle}` },
   ]
   if (hasTiktok) {
     const f = hero ? hero.tt[0] : Math.round(igFollowers * decimal(0.6, 2.4, 2))
-    accounts.push({ platform: 'tiktok', handle: `@${handle}`, followers: f, engagement: hero ? hero.tt[1] : Math.min(Number((igEngagement * decimal(0.9, 1.4)).toFixed(1)), 14), avgViews: Math.round(f * decimal(0.5, 1.8, 2)), url: `https://tiktok.com/@${handle}` })
+    accounts.push({ platform: 'tiktok', handle, followers: f, engagement: hero ? hero.tt[1] : Math.min(Number((igEngagement * decimal(0.9, 1.4)).toFixed(1)), 14), avgViews: Math.round(f * decimal(0.5, 1.8, 2)), url: `https://tiktok.com/@${handle}` })
   }
   if (hasYoutube) {
     const f = hero ? hero.yt[0] : Math.round(igFollowers * decimal(0.15, 0.7, 2))
@@ -542,24 +542,21 @@ async function main() {
   const { recomputeCreator, recomputeRanking } = await import('../src/services/creatorStats.js')
   for (const c of creators) await recomputeCreator(c.id)
 
-  // Los perfiles del diseno deben encabezar el ranking: se fija su posicion y
-  // se conserva el movimiento definido en HERO_CREATORS.
+  // La posicion sale del mismo orden que usa el ranking publico. Fijarla a
+  // mano en el orden de HERO_CREATORS hacia que el panel de una creadora
+  // dijera #1 mientras la portada la ponia tercera. De los perfiles del
+  // diseno solo se conserva el movimiento.
   const ordered = await prisma.creator.findMany({
     orderBy: [{ score: 'desc' }, { totalFollowers: 'desc' }],
     select: { id: true, handle: true },
   })
-  const heroHandles = HERO_CREATORS.map((h) => h.handle)
-  const heroFirst = [
-    ...heroHandles.map((h) => ordered.find((o) => o.handle === h)).filter(Boolean),
-    ...ordered.filter((o) => !heroHandles.includes(o.handle)),
-  ]
-  for (let i = 0; i < heroFirst.length; i += 1) {
-    const hero = HERO_CREATORS.find((h) => h.handle === heroFirst[i].handle)
+  for (let i = 0; i < ordered.length; i += 1) {
+    const hero = HERO_CREATORS.find((h) => h.handle === ordered[i].handle)
     await prisma.creator.update({
-      where: { id: heroFirst[i].id },
+      where: { id: ordered[i].id },
       data: { rankPosition: i + 1, rankDelta: hero ? hero.delta : between(-6, 6) },
     })
-    await prisma.rankSnapshot.create({ data: { creatorId: heroFirst[i].id, position: i + 1, score: 0 } })
+    await prisma.rankSnapshot.create({ data: { creatorId: ordered[i].id, position: i + 1, score: 0 } })
   }
 
   console.log('Creando notificaciones de bienvenida...')

@@ -46,10 +46,10 @@ function Importe({ deal, role }) {
       </p>
       {role === 'CREATOR' ? (
         <p className="mt-1 text-[11.5px] text-ink/40">
-          {formatEuro(deal.fee)} − {formatEuro(deal.feePlatform)} comision
+          {formatEuro(deal.fee)} − {formatEuro(deal.feePlatform)} comisión
         </p>
       ) : (
-        <p className="mt-1 text-[11.5px] text-ink/40">comision incluida</p>
+        <p className="mt-1 text-[11.5px] text-ink/40">comisión incluida</p>
       )}
 
       {conVariable ? (
@@ -72,7 +72,7 @@ function Importe({ deal, role }) {
 function Progress({ status }) {
   const index = STEPS.indexOf(status)
   if (status === 'CANCELLED') {
-    return <p className="text-[12.5px] font-bold text-rose-600">Colaboracion cancelada</p>
+    return <p className="text-[12.5px] font-bold text-rose-600">Colaboración cancelada</p>
   }
   return (
     <div className="flex items-center gap-1">
@@ -114,7 +114,7 @@ function Chat({ deal, messages, onSent, meId }) {
       <div className="max-h-72 flex-1 space-y-3 overflow-y-auto pr-1">
         {messages.length === 0 ? (
           <p className="py-8 text-center text-[13px] text-ink/40">
-            Aun no hay mensajes. Escribe para acordar fechas y detalles.
+            Aún no hay mensajes. Escribe para acordar fechas y detalles.
           </p>
         ) : (
           messages.map((m) => {
@@ -193,7 +193,7 @@ function SubmitModal({ open, onClose, onSubmit }) {
         </div>
         <button type="submit" disabled={sending} className="btn-primary w-full !py-3">
           {sending ? <Spinner size={16} /> : null}
-          Entregar y pedir aprobacion
+          Entregar y pedir aprobación
         </button>
       </form>
     </Modal>
@@ -220,7 +220,7 @@ function ReviewModal({ open, onClose, deal, onSubmit }) {
         className="space-y-4"
       >
         <div>
-          <label className="label">Puntuacion</label>
+          <label className="label">Puntuación</label>
           <div className="flex gap-1.5">
             {[1, 2, 3, 4, 5].map((n) => (
               <button key={n} type="button" onClick={() => setRating(n)} className="p-1">
@@ -236,12 +236,12 @@ function ReviewModal({ open, onClose, deal, onSubmit }) {
             value={comment}
             onChange={(e) => setComment(e.target.value)}
             className="field resize-none"
-            placeholder="Como ha sido la colaboracion? Tu valoracion es publica y ayuda a otras empresas."
+            placeholder="¿Cómo ha sido la colaboración? Tu valoración es pública y ayuda a otras empresas."
           />
         </div>
         <button type="submit" disabled={sending} className="btn-primary w-full !py-3">
           {sending ? <Spinner size={16} /> : null}
-          Publicar valoracion
+          Publicar valoración
         </button>
       </form>
     </Modal>
@@ -340,13 +340,13 @@ export default function DealsView({ role, meId }) {
         return true
       }
       const labels = {
-        fund: 'Importe depositado en garantia',
-        start: 'Colaboracion iniciada',
+        fund: 'Importe depositado en garantía',
+        start: 'Colaboración iniciada',
         submit: 'Contenido entregado',
         approve: 'Contenido aprobado',
         release: 'Pago liberado al creador',
         changes: 'Le hemos pedido los cambios al creador',
-        cancel: 'Colaboracion cancelada',
+        cancel: 'Colaboración cancelada',
       }
       show.success(labels[action])
       reload()
@@ -408,15 +408,15 @@ export default function DealsView({ role, meId }) {
       {items.length === 0 ? (
         <EmptyState
           icon={Handshake}
-          title="No hay colaboraciones aqui"
+          title="No hay colaboraciones aquí"
           description={
             role === 'BRAND'
-              ? 'Cuando aceptes una candidatura, la colaboracion aparecera en esta pantalla.'
-              : 'Cuando una marca acepte tu candidatura, la colaboracion aparecera aqui.'
+              ? 'Cuando aceptes una candidatura, la colaboración aparecerá en esta pantalla.'
+              : 'Cuando una marca acepte tu candidatura, la colaboración aparecerá aquí.'
           }
           action={
             <Link to={role === 'BRAND' ? '/empresa/campanas' : '/creador/oportunidades'} className="btn-dark">
-              {role === 'BRAND' ? 'Ver mis campanas' : 'Ver oportunidades'}
+              {role === 'BRAND' ? 'Ver mis campañas' : 'Ver oportunidades'}
             </Link>
           }
         />
@@ -561,7 +561,7 @@ export default function DealsView({ role, meId }) {
                       type="button"
                       disabled={busy}
                       onClick={() => {
-                        if (window.confirm('Seguro que quieres cancelar esta colaboracion?')) act(d, 'cancel')
+                        if (window.confirm('¿Seguro que quieres cancelar esta colaboración?')) act(d, 'cancel')
                       }}
                       className="btn !px-3.5 !py-2 !text-[12.5px] text-rose-600 hover:bg-rose-50"
                     >
@@ -614,7 +614,7 @@ export default function DealsView({ role, meId }) {
         onSubmit={async (payload) => {
           try {
             await api.review(selected, payload)
-            show.success('Valoracion publicada')
+            show.success('Valoración publicada')
             setReviewOpen(false)
             reload()
           } catch (e) {

@@ -20,11 +20,11 @@ export default function BrandDashboard() {
   return (
     <DashboardShell
       title={`Hola, ${user?.brand?.companyName || user?.name}`}
-      subtitle="Este es el estado de tus campanas y colaboraciones."
+      subtitle="Este es el estado de tus campañas y colaboraciones."
       nav={BRAND_NAV}
       actions={
         <Link to="/empresa/campanas?nueva=1" className="btn-primary">
-          <Plus size={16} /> Nueva campana
+          <Plus size={16} /> Nueva campaña
         </Link>
       }
     >
@@ -36,7 +36,7 @@ export default function BrandDashboard() {
         <div className="space-y-6">
           <div className="grid gap-4 sm:grid-cols-2 xl:grid-cols-4">
             <StatCard
-              label="Campanas abiertas"
+              label="Campañas abiertas"
               value={s.openCampaigns}
               sub={`${s.totalCampaigns} en total`}
               icon={Megaphone}
@@ -59,7 +59,7 @@ export default function BrandDashboard() {
             <StatCard
               label="Invertido"
               value={formatEuro(s.invested)}
-              sub={s.avgCost ? `${formatEuro(s.avgCost)} por colaboracion` : 'aun sin cierres'}
+              sub={s.avgCost ? `${formatEuro(s.avgCost)} por colaboración` : 'aún sin cierres'}
               icon={Euro}
               accent="bg-emerald-50 text-emerald-600"
             />
@@ -95,7 +95,7 @@ export default function BrandDashboard() {
           <div className="grid gap-5 lg:grid-cols-[minmax(0,1.5fr)_minmax(0,1fr)]">
             <section className="card p-6">
               <div className="mb-4 flex items-center justify-between">
-                <h2 className="text-[16px] font-extrabold tracking-tight">Tus campanas</h2>
+                <h2 className="text-[16px] font-extrabold tracking-tight">Tus campañas</h2>
                 <Link to="/empresa/campanas" className="text-[13px] font-bold text-brand-600 hover:text-brand-700">
                   Ver todas →
                 </Link>
@@ -104,11 +104,11 @@ export default function BrandDashboard() {
               {data.campaigns.length === 0 ? (
                 <EmptyState
                   icon={Megaphone}
-                  title="Aun no has publicado ninguna campana"
+                  title="Aún no has publicado ninguna campaña"
                   description="Publicar es gratis. Describe lo que necesitas y recibe candidaturas de creadores en menos de 24 horas."
                   action={
                     <Link to="/empresa/campanas?nueva=1" className="btn-dark">
-                      Crear mi primera campana
+                      Crear mi primera campaña
                     </Link>
                   }
                 />
@@ -145,7 +145,7 @@ export default function BrandDashboard() {
             <div className="space-y-5">
               {pending.length ? (
                 <section className="card p-5">
-                  <h2 className="mb-3 text-[15px] font-extrabold tracking-tight">Requieren tu accion</h2>
+                  <h2 className="mb-3 text-[15px] font-extrabold tracking-tight">Requieren tu acción</h2>
                   <div className="space-y-2">
                     {pending.slice(0, 4).map((d) => (
                       <Link

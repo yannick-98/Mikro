@@ -27,7 +27,7 @@ async function postToken(shop, body) {
   const data = await res.json().catch(() => ({}))
   if (!res.ok) {
     const detail = data.error_description || data.error || `HTTP ${res.status}`
-    throw new Error(`Shopify rechazo la peticion de token: ${detail}`)
+    throw new Error(`Shopify rechazo la petición de token: ${detail}`)
   }
   return data
 }
@@ -50,7 +50,7 @@ function tokenFields(data) {
  * las apps publicas nuevas ya no pueden usar contra la Admin API.
  */
 export async function exchangeSessionToken(shop, sessionToken) {
-  if (!isShopDomain(shop)) throw new Error('Dominio de tienda no valido')
+  if (!isShopDomain(shop)) throw new Error('Dominio de tienda no válido')
   const data = await postToken(shop, {
     grant_type: 'urn:ietf:params:oauth:grant-type:token-exchange',
     subject_token: sessionToken,
@@ -63,7 +63,7 @@ export async function exchangeSessionToken(shop, sessionToken) {
 
 /** Renueva con el token de refresco, que es lo que toca para esto. */
 export async function refreshAccessToken(shop, refreshToken) {
-  if (!isShopDomain(shop)) throw new Error('Dominio de tienda no valido')
+  if (!isShopDomain(shop)) throw new Error('Dominio de tienda no válido')
   const data = await postToken(shop, {
     grant_type: 'refresh_token',
     refresh_token: refreshToken,

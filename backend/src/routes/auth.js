@@ -10,8 +10,8 @@ import { avatarFor } from '../services/media.js'
 const router = Router()
 
 const registerSchema = z.object({
-  email: z.string().email('Email no valido'),
-  password: z.string().min(6, 'La contrasena debe tener al menos 6 caracteres'),
+  email: z.string().email('Email no válido'),
+  password: z.string().min(6, 'La contraseña debe tener al menos 6 caracteres'),
   name: z.string().min(2, 'Indica tu nombre'),
   role: z.enum(['BRAND', 'CREATOR']),
   // marca
@@ -89,8 +89,8 @@ async function uniqueHandle(base) {
 }
 
 const loginSchema = z.object({
-  email: z.string().email('Email no valido'),
-  password: z.string().min(1, 'Introduce tu contrasena'),
+  email: z.string().email('Email no válido'),
+  password: z.string().min(1, 'Introduce tu contraseña'),
 })
 
 router.post(
@@ -101,9 +101,9 @@ router.post(
       where: { email: email.toLowerCase() },
       include: { brand: true, creator: true },
     })
-    if (!user) throw unauthorized('Email o contrasena incorrectos')
+    if (!user) throw unauthorized('Email o contraseña incorrectos')
     const ok = await verifyPassword(password, user.passwordHash)
-    if (!ok) throw unauthorized('Email o contrasena incorrectos')
+    if (!ok) throw unauthorized('Email o contraseña incorrectos')
     res.json({ token: signToken(user), user: publicUser(user) })
   }),
 )

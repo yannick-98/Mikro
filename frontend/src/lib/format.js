@@ -71,11 +71,11 @@ export function formatRelative(value) {
 /** Etiquetas de estado de una colaboracion. */
 export const DEAL_STATUS = {
   ACCEPTED: { label: 'Aceptada', tone: 'bg-amber-100 text-amber-800', hint: 'Pendiente de deposito' },
-  FUNDED: { label: 'Fondos en garantia', tone: 'bg-brand-100 text-brand-800', hint: 'El creador puede empezar' },
-  IN_PROGRESS: { label: 'En produccion', tone: 'bg-violet-100 text-violet-800', hint: 'Contenido en marcha' },
-  SUBMITTED: { label: 'Entregada', tone: 'bg-sky-100 text-sky-800', hint: 'Pendiente de revision' },
+  FUNDED: { label: 'Fondos en garantía', tone: 'bg-brand-100 text-brand-800', hint: 'El creador puede empezar' },
+  IN_PROGRESS: { label: 'En producción', tone: 'bg-violet-100 text-violet-800', hint: 'Contenido en marcha' },
+  SUBMITTED: { label: 'Entregada', tone: 'bg-sky-100 text-sky-800', hint: 'Pendiente de revisión' },
   APPROVED: { label: 'Aprobada', tone: 'bg-emerald-100 text-emerald-800', hint: 'Pendiente de pago' },
-  PAID: { label: 'Pagada', tone: 'bg-emerald-600 text-white', hint: 'Colaboracion cerrada' },
+  PAID: { label: 'Pagada', tone: 'bg-emerald-600 text-white', hint: 'Colaboración cerrada' },
   CANCELLED: { label: 'Cancelada', tone: 'bg-black/10 text-ink/60', hint: '' },
 }
 

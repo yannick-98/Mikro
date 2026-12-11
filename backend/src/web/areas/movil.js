@@ -19,7 +19,7 @@ const area = {
   id: 'movil',
   nombre: 'En el móvil',
   peso: 15,
-  descripcion: 'Donde va a entrar el 90% del tráfico de una campaña.',
+  descripcion: 'Dónde va a entrar el 90% del tráfico de una campaña.',
   comprobaciones: [
     {
       id: 'viewport',

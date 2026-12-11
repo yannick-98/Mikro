@@ -133,7 +133,7 @@ function SocialEditor({ creator, onChange, show }) {
             />
           </div>
           <div>
-            <label className="label">Visitas medias por publicacion</label>
+            <label className="label">Visitas medias por publicación</label>
             <input
               type="number"
               min={0}
@@ -174,7 +174,7 @@ function PortfolioEditor({ creator, onChange, show }) {
       onChange(updated)
       setUrl('')
       setCaption('')
-      show.success('Pieza anadida al portfolio')
+      show.success('Pieza añadida al portfolio')
     } catch (err) {
       show.error(err.message)
     } finally {
@@ -227,7 +227,7 @@ function PortfolioEditor({ creator, onChange, show }) {
           className="field"
           placeholder="https://... enlace a la imagen"
         />
-        <input value={caption} onChange={(e) => setCaption(e.target.value)} className="field" placeholder="Titulo de la pieza" />
+        <input value={caption} onChange={(e) => setCaption(e.target.value)} className="field" placeholder="Título de la pieza" />
         <button type="submit" disabled={saving} className="btn-dark">
           {saving ? <Spinner size={15} /> : <Plus size={15} />}
           Anadir
@@ -318,7 +318,7 @@ export default function EditCreatorProfile() {
   return (
     <DashboardShell
       title="Mi perfil"
-      subtitle="Asi te ven las marcas. Cuanto mas completo, mas propuestas recibes."
+      subtitle="Así te ven las marcas. Cuanto más completo, más propuestas recibes."
       nav={CREATOR_NAV}
       actions={
         <span className="flex flex-wrap gap-2">
@@ -329,7 +329,7 @@ export default function EditCreatorProfile() {
             <IdCard size={15} /> Mi media kit
           </Link>
           <Link to={`/creador/${creator.handle}`} className="btn-ghost">
-            <Eye size={15} /> Ver perfil publico
+            <Eye size={15} /> Ver perfil público
           </Link>
         </span>
       }
@@ -338,7 +338,7 @@ export default function EditCreatorProfile() {
         <form onSubmit={submit} className="card space-y-5 p-6">
           <div className="grid gap-4 sm:grid-cols-2">
             <div>
-              <label className="label">Nombre publico</label>
+              <label className="label">Nombre público</label>
               <input required value={form.displayName} onChange={set('displayName')} className="field" />
             </div>
             <div>
@@ -354,24 +354,24 @@ export default function EditCreatorProfile() {
               onChange={set('headline')}
               className="field"
               maxLength={140}
-              placeholder="Salud, deporte y una vida mas feliz."
+              placeholder="Salud, deporte y una vida más feliz."
             />
           </div>
 
           <div>
-            <label className="label">Biografia</label>
+            <label className="label">Biografía</label>
             <textarea
               rows={4}
               value={form.bio}
               onChange={set('bio')}
               className="field resize-none"
-              placeholder="Que cuentas, a quien le hablas y como trabajas con marcas."
+              placeholder="Qué cuentas, a quién le hablas y cómo trabajas con marcas."
             />
           </div>
 
           <div className="grid gap-4 sm:grid-cols-3">
             <div>
-              <label className="label">Categoria</label>
+              <label className="label">Categoría</label>
               <select value={form.category} onChange={set('category')} className="field">
                 {(facets?.categories || []).map((c) => (
                   <option key={c} value={c}>
@@ -403,7 +403,7 @@ export default function EditCreatorProfile() {
             </div>
             <div>
               <label className="label">Idiomas</label>
-              <input value={form.languages} onChange={set('languages')} className="field" placeholder="Espanol, Ingles" />
+              <input value={form.languages} onChange={set('languages')} className="field" placeholder="Español, Inglés" />
             </div>
           </div>
 
@@ -428,7 +428,7 @@ export default function EditCreatorProfile() {
             <legend className="px-2 text-[13px] font-bold text-ink/70">Audiencia</legend>
             <div className="grid gap-4 sm:grid-cols-3">
               <div>
-                <label className="label">Pais principal</label>
+                <label className="label">País principal</label>
                 <select value={form.audienceCountry} onChange={set('audienceCountry')} className="field">
                   {(facets?.audienceCountries || ['Espana']).map((c) => (
                     <option key={c} value={c}>
@@ -469,7 +469,7 @@ export default function EditCreatorProfile() {
               className="h-4 w-4 rounded border-black/20 text-brand-600 focus:ring-brand-500/30"
             />
             <span className="text-[13.5px] font-semibold text-ink/75">
-              Disponible para colaboraciones (si lo desactivas no apareces en las busquedas)
+              Disponible para colaboraciones (si lo desactivas no apareces en las búsquedas)
             </span>
           </label>
 

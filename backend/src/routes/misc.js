@@ -103,7 +103,7 @@ router.get(
     const checks = [
       { id: 'avatar', label: 'Foto de perfil', done: !!creator.avatarUrl },
       { id: 'headline', label: 'Titular', done: !!creator.headline },
-      { id: 'bio', label: 'Biografia', done: !!creator.bio && creator.bio.length > 40 },
+      { id: 'bio', label: 'Biografía', done: !!creator.bio && creator.bio.length > 40 },
       { id: 'social', label: 'Al menos una red conectada', done: creator.socialAccounts.length > 0 },
       { id: 'rates', label: 'Tarifas publicadas', done: creator.ratePost > 0 || creator.rateReel > 0 },
       { id: 'portfolio', label: '4 piezas en el portfolio', done: creator.portfolio.length >= 4 },

@@ -22,7 +22,7 @@ export default function MyApplications() {
     setBusy(app.id)
     try {
       await api.confirmInvitation(app.id)
-      show.success('Invitacion aceptada. Ya tienes una colaboracion en marcha.')
+      show.success('Invitación aceptada. Ya tienes una colaboración en marcha.')
       reload()
     } catch (e) {
       show.error(e.message)
@@ -122,8 +122,8 @@ export default function MyApplications() {
             {items.length === 0 ? (
               <EmptyState
                 icon={FileText}
-                title="No tienes candidaturas aqui"
-                description="Postulate a las campanas abiertas que encajen con tu perfil y aparecerán en esta lista."
+                title="No tienes candidaturas aquí"
+                description="Postúlate a las campañas abiertas que encajen con tu perfil y aparecerán en esta lista."
                 action={
                   <Link to="/creador/oportunidades" className="btn-dark">
                     Ver oportunidades
@@ -141,7 +141,7 @@ export default function MyApplications() {
                           <StatusPill status={a.status} map={APPLICATION_STATUS} />
                           {a.source === 'BRAND' ? (
                             <span className="rounded-full bg-violet-100 px-2.5 py-1 text-[11px] font-bold text-violet-700">
-                              Invitacion
+                              Invitación
                             </span>
                           ) : null}
                         </div>
@@ -170,7 +170,7 @@ export default function MyApplications() {
                         ) : null}
                         {a.status === 'ACCEPTED' ? (
                           <Link to="/creador/colaboraciones" className="btn-soft !px-3 !py-1.5 !text-[12px]">
-                            Ver colaboracion
+                            Ver colaboración
                           </Link>
                         ) : null}
                       </div>

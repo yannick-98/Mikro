@@ -23,11 +23,11 @@ export default function BrandSaved() {
   return (
     <DashboardShell
       title="Creadores guardados"
-      subtitle="Tu lista corta para las proximas campanas."
+      subtitle="Tu lista corta para las proximas campañas."
       nav={BRAND_NAV}
       actions={
         <Link to="/descubrir" className="btn-ghost">
-          Buscar mas creadores
+          Buscar más creadores
         </Link>
       }
     >
@@ -38,8 +38,8 @@ export default function BrandSaved() {
       ) : data?.items?.length === 0 ? (
         <EmptyState
           icon={Bookmark}
-          title="Todavia no has guardado a nadie"
-          description="Pulsa el marcador en cualquier creador del buscador para tenerlo aqui cuando prepares una campana."
+          title="Todavía no has guardado a nadie"
+          description="Pulsa el marcador en cualquier creador del buscador para tenerlo aquí cuando prepares una campaña."
           action={
             <Link to="/descubrir" className="btn-dark">
               Ir a Descubrir

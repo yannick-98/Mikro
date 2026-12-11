@@ -57,7 +57,7 @@ export async function exchangeCode(code) {
         code,
       }),
     }),
-    'el canje del codigo',
+    'el canje del código',
   )
 
   const q = new URLSearchParams({
@@ -83,7 +83,7 @@ export async function refresh(accessToken) {
   const q = new URLSearchParams({ grant_type: 'ig_refresh_token', access_token: accessToken })
   const data = await json(
     await fetch(`https://graph.instagram.com/refresh_access_token?${q}`),
-    'la renovacion del token',
+    'la renovación del token',
   )
   return { accessToken: data.access_token, expiresIn: Number(data.expires_in) || 60 * 86400 }
 }

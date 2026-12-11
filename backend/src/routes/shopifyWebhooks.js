@@ -31,7 +31,7 @@ router.use(express.raw({ type: '*/*', limit: '2mb' }))
 async function entrada(req, res) {
   const firma = req.get('X-Shopify-Hmac-Sha256')
   if (!webhookSignatureValid(req.body, firma)) {
-    res.status(401).json({ error: 'Firma no valida' })
+    res.status(401).json({ error: 'Firma no válida' })
     return null
   }
 
@@ -233,7 +233,7 @@ router.post(
 router.post(
   '/customers-data-request',
   webhook(async ({ shopDomain }) => {
-    console.log(`[shopify] peticion de datos de cliente de ${shopDomain}: no guardamos ninguno`)
+    console.log(`[shopify] petición de datos de cliente de ${shopDomain}: no guardamos ninguno`)
   }),
 )
 

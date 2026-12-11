@@ -15,7 +15,7 @@ async function bootstrap() {
   // DATABASE_URL. La normalizacion vive en lib/prisma.js.
   const { resolveDatabaseUrls } = await import('../../backend/src/lib/prisma.js')
   const { pooled } = resolveDatabaseUrls()
-  if (!pooled) throw new Error('Falta la cadena de conexion a la base de datos')
+  if (!pooled) throw new Error('Falta la cadena de conexión a la base de datos')
 
   process.env.JWT_SECRET = process.env.JWT_SECRET || 'mikro-demo-secret'
 

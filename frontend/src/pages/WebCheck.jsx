@@ -414,7 +414,7 @@ export default function WebCheck() {
                 ['Si convierte', 'Si se te puede llamar, reservar, comprar o escribir. Y si se ve un precio.'],
                 ['Confianza y ley', 'El candado, el aviso legal, la privacidad y si pides permiso antes de rastrear.'],
                 ['Cuánto tarda', 'Lo que tarda tu servidor y lo que estorba antes de pintar nada.'],
-                ['En el móvil', 'Donde va a entrar nueve de cada diez visitas de una campaña.'],
+                ['En el móvil', 'Dónde va a entrar nueve de cada diez visitas de una campaña.'],
                 ['Lista para una campaña', 'Si tu enlace se comparte con imagen, si mides y si conservas las etiquetas.'],
                 ['Que te encuentren', 'Si Google puede verte y qué entiende de ti.'],
               ].map(([t, d]) => (

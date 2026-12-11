@@ -70,7 +70,7 @@ export default function BrandProfile() {
           </div>
           <div>
             <label className="label">Sector</label>
-            <input value={form.sector || ''} onChange={set('sector')} className="field" placeholder="Alimentacion" />
+            <input value={form.sector || ''} onChange={set('sector')} className="field" placeholder="Alimentación" />
           </div>
         </div>
 
@@ -86,7 +86,7 @@ export default function BrandProfile() {
             </select>
           </div>
           <div>
-            <label className="label">Tamano del equipo</label>
+            <label className="label">Tamaño del equipo</label>
             <select value={form.teamSize || ''} onChange={set('teamSize')} className="field">
               <option value="">Sin indicar</option>
               {TEAM_SIZES.map((t) => (
@@ -104,13 +104,13 @@ export default function BrandProfile() {
         </div>
 
         <div>
-          <label className="label">Descripcion</label>
+          <label className="label">Descripción</label>
           <textarea
             rows={4}
             value={form.description || ''}
             onChange={set('description')}
             className="field resize-none"
-            placeholder="Que hace tu empresa, donde y que la diferencia. Los creadores leen esto antes de aceptar."
+            placeholder="Qué hace tu empresa, dónde y qué la diferencia. Los creadores leen esto antes de aceptar."
           />
         </div>
 

@@ -111,7 +111,7 @@ export default function DemoFace({ stats }) {
       if (err.details?.length) {
         setErrors(Object.fromEntries(err.details.map((d) => [d.field, d.message])))
       } else {
-        setFailure(err.message || 'No hemos podido enviar la peticion')
+        setFailure(err.message || 'No hemos podido enviar la petición')
       }
     }
   }

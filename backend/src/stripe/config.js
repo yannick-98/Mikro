@@ -53,7 +53,7 @@ export function stripeConfigured() {
 /** El cliente, creado una vez. Lanza si no hay credenciales. */
 export function stripe() {
   if (!stripeConfigured()) {
-    throw new Error('Stripe no esta configurado en este entorno')
+    throw new Error('Stripe no está configurado en este entorno')
   }
   if (!cliente) {
     cliente = new Stripe(process.env.STRIPE_SECRET_KEY, {

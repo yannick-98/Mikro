@@ -102,10 +102,10 @@ function CampaignForm({ open, onClose, onCreated, facets, tieneTienda }) {
   }
 
   return (
-    <Modal open={open} onClose={onClose} title="Nueva campana" width="max-w-2xl">
+    <Modal open={open} onClose={onClose} title="Nueva campaña" width="max-w-2xl">
       <form onSubmit={submit} className="space-y-4">
         <div>
-          <label className="label">Titulo</label>
+          <label className="label">Título</label>
           <input required value={form.title} onChange={set('title')} className="field" placeholder="Lanzamiento de nuestra masa madre" />
         </div>
 
@@ -126,14 +126,14 @@ function CampaignForm({ open, onClose, onCreated, facets, tieneTienda }) {
             value={form.brief}
             onChange={set('brief')}
             className="field resize-none"
-            placeholder="Que buscas, que incluye la colaboracion, que esperas del contenido y que NO quieres. Cuanto mas concreto, mejores candidaturas."
+            placeholder="Qué buscas, qué incluye la colaboración, qué esperas del contenido y qué NO quieres. Cuanto más concreto, mejores candidaturas."
           />
-          <p className="mt-1.5 text-[12px] text-ink/45">{form.brief.length} caracteres (minimo 20)</p>
+          <p className="mt-1.5 text-[12px] text-ink/45">{form.brief.length} caracteres (mínimo 20)</p>
         </div>
 
         <div className="grid gap-4 sm:grid-cols-2">
           <div>
-            <label className="label">Categoria</label>
+            <label className="label">Categoría</label>
             <select value={form.category} onChange={set('category')} className="field">
               {(facets?.categories || []).map((c) => (
                 <option key={c} value={c}>
@@ -145,7 +145,7 @@ function CampaignForm({ open, onClose, onCreated, facets, tieneTienda }) {
           <div>
             <label className="label">Ciudad objetivo</label>
             <select value={form.targetCity} onChange={set('targetCity')} className="field">
-              <option value="">Toda Espana</option>
+              <option value="">Toda España</option>
               {(facets?.cities || []).map((c) => (
                 <option key={c} value={c}>
                   {c}
@@ -195,13 +195,13 @@ function CampaignForm({ open, onClose, onCreated, facets, tieneTienda }) {
           <div className="grid gap-4 sm:grid-cols-2">
             <div>
               <label className="label">
-                {form.payModel === 'FIXED_VARIABLE' ? 'Importe fijo mínimo (EUR)' : 'Presupuesto minimo (EUR)'}
+                {form.payModel === 'FIXED_VARIABLE' ? 'Importe fijo mínimo (EUR)' : 'Presupuesto mínimo (EUR)'}
               </label>
               <input type="number" min={0} value={form.budgetMin} onChange={setNum('budgetMin')} className="field" />
             </div>
             <div>
               <label className="label">
-                {form.payModel === 'FIXED_VARIABLE' ? 'Importe fijo máximo (EUR)' : 'Presupuesto maximo (EUR)'}
+                {form.payModel === 'FIXED_VARIABLE' ? 'Importe fijo máximo (EUR)' : 'Presupuesto máximo (EUR)'}
               </label>
               <input type="number" min={0} value={form.budgetMax} onChange={setNum('budgetMax')} className="field" />
             </div>
@@ -217,11 +217,11 @@ function CampaignForm({ open, onClose, onCreated, facets, tieneTienda }) {
 
         <div className="grid gap-4 sm:grid-cols-2">
           <div>
-            <label className="label">Seguidores minimos</label>
+            <label className="label">Seguidores mínimos</label>
             <input type="number" min={0} step={1000} value={form.minFollowers} onChange={setNum('minFollowers')} className="field" />
           </div>
           <div>
-            <label className="label">Seguidores maximos</label>
+            <label className="label">Seguidores máximos</label>
             <input type="number" min={0} step={1000} value={form.maxFollowers} onChange={setNum('maxFollowers')} className="field" />
           </div>
         </div>
@@ -250,7 +250,7 @@ function CampaignForm({ open, onClose, onCreated, facets, tieneTienda }) {
             <label className="label">Valor de lo que cedes (EUR, opcional)</label>
             <input type="number" min={0} value={form.productValue} onChange={setNum('productValue')} className="field" />
             <p className="mt-1.5 text-[12px] text-ink/45">
-              Si ademas del pago entregas algo, indicalo: sube el atractivo de la campana.
+              Si además del pago entregas algo, indícalo: sube el atractivo de la campaña.
             </p>
           </div>
         ) : null}
@@ -263,7 +263,7 @@ function CampaignForm({ open, onClose, onCreated, facets, tieneTienda }) {
           </button>
           <button type="submit" disabled={saving} className="btn-primary flex-1">
             {saving ? <Spinner size={16} /> : null}
-            Publicar campana
+            Publicar campaña
           </button>
         </div>
       </form>
@@ -300,12 +300,12 @@ export default function BrandCampaigns() {
 
   return (
     <DashboardShell
-      title="Campanas"
+      title="Campañas"
       subtitle="Publica lo que necesitas y recibe candidaturas de creadores."
       nav={BRAND_NAV}
       actions={
         <button type="button" onClick={() => setOpen(true)} className="btn-primary">
-          <Plus size={16} /> Nueva campana
+          <Plus size={16} /> Nueva campaña
         </button>
       }
     >
@@ -329,11 +329,11 @@ export default function BrandCampaigns() {
       ) : data?.items?.length === 0 ? (
         <EmptyState
           icon={Megaphone}
-          title="No hay campanas en este filtro"
-          description="Crea una campana nueva o cambia el filtro para ver las anteriores."
+          title="No hay campañas en este filtro"
+          description="Crea una campaña nueva o cambia el filtro para ver las anteriores."
           action={
             <button type="button" onClick={() => setOpen(true)} className="btn-dark">
-              Crear campana
+              Crear campaña
             </button>
           }
         />
@@ -354,7 +354,7 @@ export default function BrandCampaigns() {
                   <p className="mt-1.5 line-clamp-2 max-w-2xl text-[13.5px] leading-relaxed text-ink/55">{c.brief}</p>
                   <div className="mt-3 flex flex-wrap items-center gap-x-4 gap-y-1.5 text-[12.5px] font-semibold text-ink/50">
                     <span>{c.category}</span>
-                    <span>{c.targetCity || 'Toda Espana'}</span>
+                    <span>{c.targetCity || 'Toda España'}</span>
                     <span>{c.deliverables.join(', ')}</span>
                     <OfertaResumen oferta={c.oferta} />
                     <span>Publicada el {formatDate(c.createdAt)}</span>
@@ -409,7 +409,7 @@ export default function BrandCampaigns() {
         facets={facets}
         tieneTienda={!!miEmpresa?.tienda}
         onCreated={() => {
-          show.success('Campana publicada. Ya puede recibir candidaturas.')
+          show.success('Campaña publicada. Ya puede recibir candidaturas.')
           reload()
         }}
       />

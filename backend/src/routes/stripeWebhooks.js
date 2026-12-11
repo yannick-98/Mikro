@@ -34,7 +34,7 @@ async function entrada(req, res) {
   if (!stripeConfigured() || !secretos.length) {
     // Sin configurar no se acepta nada: un endpoint que dice "ok" a
     // cualquiera es una invitacion a inventarse cobros.
-    res.status(503).json({ error: 'Stripe no esta configurado' })
+    res.status(503).json({ error: 'Stripe no está configurado' })
     return null
   }
 
@@ -52,7 +52,7 @@ async function entrada(req, res) {
     }
   }
   if (!evento) {
-    res.status(400).json({ error: `Firma no valida: ${ultimoError?.message}` })
+    res.status(400).json({ error: `Firma no válida: ${ultimoError?.message}` })
     return null
   }
 

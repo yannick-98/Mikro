@@ -117,7 +117,7 @@ async function createFreeShipping(shopDomain, { code, title, startsAt, endsAt, o
 
   const result = throwOnUserErrors(
     data.discountCodeFreeShippingCreate,
-    'No se pudo crear el codigo de envio gratis',
+    'No se pudo crear el código de envío gratis',
   )
   return result.codeDiscountNode.id
 }
@@ -148,7 +148,7 @@ async function createPercentage(shopDomain, { code, title, percentage, startsAt,
     },
   })
 
-  const result = throwOnUserErrors(data.discountCodeBasicCreate, 'No se pudo crear el codigo')
+  const result = throwOnUserErrors(data.discountCodeBasicCreate, 'No se pudo crear el código')
   return result.codeDiscountNode.id
 }
 
@@ -160,7 +160,7 @@ async function createPercentage(shopDomain, { code, title, percentage, startsAt,
  */
 export async function deactivateDiscount(shopDomain, discountGid) {
   const data = await adminGraphql(shopDomain, DEACTIVATE, { id: discountGid })
-  throwOnUserErrors(data.discountCodeDeactivate, 'No se pudo desactivar el codigo')
+  throwOnUserErrors(data.discountCodeDeactivate, 'No se pudo desactivar el código')
 }
 
 export default { buildCode, createDiscount, deactivateDiscount }

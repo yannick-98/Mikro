@@ -30,7 +30,7 @@ export default function CreatorDashboard() {
   return (
     <DashboardShell
       title={`Hola, ${user?.name?.split(' ')[0]}`}
-      subtitle="Tu resumen de ingresos, posicion y oportunidades."
+      subtitle="Tu resumen de ingresos, posición y oportunidades."
       nav={CREATOR_NAV}
       actions={
         <Link to="/creador/oportunidades" className="btn-primary">
@@ -49,7 +49,7 @@ export default function CreatorDashboard() {
             tone="text-emerald-600"
           />
           <StatCard
-            label="Posicion en el ranking"
+            label="Posición en el ranking"
             value={s.rankPosition ? `#${s.rankPosition}` : '—'}
             sub={<Delta value={s.rankDelta} />}
             icon={Trophy}
@@ -63,9 +63,9 @@ export default function CreatorDashboard() {
             accent="bg-brand-50 text-brand-600"
           />
           <StatCard
-            label="Valoracion"
+            label="Valoración"
             value={s.ratingCount ? `${s.ratingAvg}/5` : '—'}
-            sub={s.ratingCount ? `${s.ratingCount} valoraciones` : 'aun sin valoraciones'}
+            sub={s.ratingCount ? `${s.ratingCount} valoraciones` : 'aún sin valoraciones'}
             icon={Star}
             accent="bg-violet-50 text-violet-600"
           />
@@ -79,7 +79,7 @@ export default function CreatorDashboard() {
               <div>
                 <h2 className="text-[16px] font-extrabold tracking-tight">Ventas que has generado</h2>
                 <p className="mt-1 text-[13.5px] text-ink/55">
-                  Lo que han comprado con tus codigos de descuento.
+                  Lo que han comprado con tus códigos de descuento.
                 </p>
               </div>
               <div className="text-right">
@@ -102,7 +102,7 @@ export default function CreatorDashboard() {
                     <span className="rounded-lg bg-black/[0.05] px-2 py-1 font-mono text-[12.5px] font-bold">
                       {c.code}
                     </span>
-                    <span className="text-ink/60">{c.campaign || 'sin campana'}</span>
+                    <span className="text-ink/60">{c.campaign || 'sin campaña'}</span>
                     <span className="ml-auto font-bold tabular-nums">
                       {c.ordersCount} ped. · {formatMoney(c.netTotal, data.ventasShopify.currency)}
                     </span>
@@ -111,7 +111,7 @@ export default function CreatorDashboard() {
               </ul>
             ) : (
               <p className="mt-4 border-t border-black/[0.06] pt-4 text-[13.5px] text-ink/45">
-                Tienes codigos activos pero todavia nadie los ha usado.
+                Tienes códigos activos pero todavía nadie los ha usado.
               </p>
             )}
           </section>
@@ -126,7 +126,7 @@ export default function CreatorDashboard() {
                   <span className="text-[15px] font-black text-brand-600">{completion.percent}%</span>
                 </div>
                 <p className="mt-1.5 text-[13.5px] text-ink/55">
-                  Los perfiles completos reciben cuatro veces mas propuestas. Te faltan unos pocos datos.
+                  Los perfiles completos reciben cuatro veces más propuestas. Te faltan unos pocos datos.
                 </p>
                 <div className="mt-4 h-2 overflow-hidden rounded-full bg-black/[0.07]">
                   <div className="h-full rounded-full bg-brand-600 transition-all" style={{ width: `${completion.percent}%` }} />
@@ -171,7 +171,7 @@ export default function CreatorDashboard() {
               {best.length === 0 ? (
                 <EmptyState
                   icon={Briefcase}
-                  title="Ahora mismo no hay campanas nuevas"
+                  title="Ahora mismo no hay campañas nuevas"
                   description="Te avisaremos cuando una marca publique algo de tu nicho."
                 />
               ) : (
@@ -185,7 +185,7 @@ export default function CreatorDashboard() {
                       <div className="min-w-0 flex-1">
                         <p className="truncate text-[14px] font-extrabold tracking-tight">{c.title}</p>
                         <p className="mt-0.5 text-[12.5px] font-semibold text-ink/45">
-                          {c.brand?.companyName} · {c.category} · {c.targetCity || 'Toda Espana'}
+                          {c.brand?.companyName} · {c.category} · {c.targetCity || 'Toda España'}
                         </p>
                       </div>
                       {c.match ? (
@@ -212,7 +212,7 @@ export default function CreatorDashboard() {
                   ['Colaboraciones completadas', s.completedDeals],
                   ['Candidaturas pendientes', s.pendingApplications],
                   ['Invitaciones sin responder', s.invitations],
-                  ['Campanas abiertas en Mikro', s.openCampaigns],
+                  ['Campañas abiertas en Mikro', s.openCampaigns],
                 ].map(([k, v]) => (
                   <div key={k} className="flex items-center justify-between border-b border-black/[0.05] pb-3 last:border-0 last:pb-0">
                     <dt className="font-medium text-ink/55">{k}</dt>
@@ -228,9 +228,9 @@ export default function CreatorDashboard() {
             >
               <div className="flex items-center gap-2.5">
                 <Eye size={16} className="text-ink/40" />
-                <p className="text-[14px] font-extrabold tracking-tight">Ver mi perfil publico</p>
+                <p className="text-[14px] font-extrabold tracking-tight">Ver mi perfil público</p>
               </div>
-              <p className="mt-1.5 text-[13px] text-ink/50">Asi te ven las marcas cuando te encuentran.</p>
+              <p className="mt-1.5 text-[13px] text-ink/50">Así te ven las marcas cuando te encuentran.</p>
             </Link>
 
             <section className="relative overflow-hidden rounded-2xl bg-ink p-5 text-white">
@@ -238,7 +238,7 @@ export default function CreatorDashboard() {
               <div className="relative">
                 <p className="text-[15px] font-extrabold leading-tight">Sube en el ranking</p>
                 <p className="mt-2 text-[13px] leading-relaxed text-white/55">
-                  Responde en menos de 24 horas y cierra colaboraciones: son los dos factores que mas te hacen subir.
+                  Responde en menos de 24 horas y cierra colaboraciones: son los dos factores que más te hacen subir.
                 </p>
               </div>
             </section>

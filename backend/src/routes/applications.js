@@ -25,14 +25,14 @@ router.post(
       where: { id: data.campaignId },
       include: { brand: { include: { user: true } } },
     })
-    if (!campaign) throw notFound('Campana no encontrada')
-    if (campaign.status !== 'OPEN') throw badRequest('Esta campana ya no admite candidaturas')
+    if (!campaign) throw notFound('Campaña no encontrada')
+    if (campaign.status !== 'OPEN') throw badRequest('Esta campaña ya no admite candidaturas')
 
     const creatorId = req.user.creator.id
     const existing = await prisma.application.findUnique({
       where: { campaignId_creatorId: { campaignId: campaign.id, creatorId } },
     })
-    if (existing && existing.status !== 'WITHDRAWN') throw badRequest('Ya te has postulado a esta campana')
+    if (existing && existing.status !== 'WITHDRAWN') throw badRequest('Ya te has postulado a esta campaña')
 
     const application = existing
       ? await prisma.application.update({
@@ -48,7 +48,7 @@ router.post(
       title: `Nueva candidatura en "${campaign.title}"`,
       body:
         campaign.payModel === 'VARIABLE'
-          ? `${req.user.creator.displayName} se ha postulado a comision (${campaign.commissionPct}% de ventas)`
+          ? `${req.user.creator.displayName} se ha postulado a comisión (${campaign.commissionPct}% de ventas)`
           : `${req.user.creator.displayName} se ha postulado por ${data.proposedFee} EUR`,
       link: `/empresa/campanas/${campaign.id}`,
     })
@@ -119,7 +119,7 @@ router.post(
     })
     if (!application) throw notFound('Candidatura no encontrada')
     if (application.campaign.brandId !== req.user.brand.id) throw forbidden()
-    if (application.status === 'ACCEPTED') throw badRequest('Esta candidatura ya esta aceptada')
+    if (application.status === 'ACCEPTED') throw badRequest('Esta candidatura ya está aceptada')
 
     // La comision es la del plan que la empresa tenga HOY, y se congela en
     // el trato: lo pactado no se recalcula si manana cambia de plan.
@@ -180,7 +180,7 @@ router.post(
     await notify(application.creator.userId, {
       kind: 'APPLICATION',
       title: 'Candidatura descartada',
-      body: `La campana "${application.campaign.title}" ha seguido con otro perfil`,
+      body: `La campaña "${application.campaign.title}" ha seguido con otro perfil`,
       link: '/creador/candidaturas',
     })
     res.json({ ok: true })
@@ -196,7 +196,7 @@ router.post(
       where: { id: req.params.id },
       include: { campaign: { include: { brand: { include: { user: true } } } } },
     })
-    if (!application) throw notFound('Invitacion no encontrada')
+    if (!application) throw notFound('Invitación no encontrada')
     if (application.creatorId !== req.user.creator.id) throw forbidden()
     if (application.source !== 'BRAND') throw badRequest('Esta candidatura la has creado tu')
 
@@ -234,7 +234,7 @@ router.post(
 
     await notify(application.campaign.brand.userId, {
       kind: 'DEAL',
-      title: 'Invitacion aceptada',
+      title: 'Invitación aceptada',
       body: `${req.user.creator.displayName} ha aceptado colaborar en "${application.campaign.title}"`,
       link: '/empresa/colaboraciones',
     })

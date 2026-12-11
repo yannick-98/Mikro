@@ -46,7 +46,7 @@ function Section({ title, children, defaultOpen = true }) {
 }
 
 const TIERS = [
-  { id: 'all', label: 'Cualquier tamano', min: undefined, max: undefined },
+  { id: 'all', label: 'Cualquier tamaño', min: undefined, max: undefined },
   { id: 'nano', label: 'Nano · 1K – 10K', min: 1000, max: 10000 },
   { id: 'micro', label: 'Micro · 10K – 50K', min: 10000, max: 50000 },
   { id: 'mid', label: 'Medio · 50K – 250K', min: 50000, max: 250000 },
@@ -102,7 +102,7 @@ export default function Filters({ value, onChange, facets, className, onClose })
         </button>
       </div>
 
-      <Section title="Categoria">
+      <Section title="Categoría">
         <div className="flex flex-wrap gap-1.5">
           {categories.map((c) => (
             <button
@@ -117,7 +117,7 @@ export default function Filters({ value, onChange, facets, className, onClose })
         </div>
       </Section>
 
-      <Section title="Ubicacion">
+      <Section title="Ubicación">
         <div className="flex flex-wrap gap-1.5">
           {cities.slice(0, 10).map((c) => (
             <button
@@ -150,7 +150,7 @@ export default function Filters({ value, onChange, facets, className, onClose })
         </div>
         {f.minFollowers || f.maxFollowers ? (
           <p className="mt-2 text-[11.5px] font-semibold text-ink/40">
-            {formatFollowers(f.minFollowers || 0)} – {f.maxFollowers ? formatFollowers(f.maxFollowers) : 'sin limite'}
+            {formatFollowers(f.minFollowers || 0)} – {f.maxFollowers ? formatFollowers(f.maxFollowers) : 'sin límite'}
           </p>
         ) : null}
       </Section>
@@ -181,7 +181,7 @@ export default function Filters({ value, onChange, facets, className, onClose })
           onChange={(e) => onChange({ ...f, audienceCountry: e.target.value })}
           className="field !py-2 !text-[13px]"
         >
-          <option value="">Cualquier pais</option>
+          <option value="">Cualquier país</option>
           {audienceCountries.map((c) => (
             <option key={c} value={c}>
               {c}
@@ -190,7 +190,7 @@ export default function Filters({ value, onChange, facets, className, onClose })
         </select>
       </Section>
 
-      <Section title="Engagement minimo" defaultOpen={false}>
+      <Section title="Engagement mínimo" defaultOpen={false}>
         <div className="flex flex-wrap gap-1.5">
           {ENGAGEMENT.map((e) => (
             <button

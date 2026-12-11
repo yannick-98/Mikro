@@ -71,18 +71,18 @@ function InviteModal({ open, onClose, creator, onDone }) {
     <Modal open={open} onClose={onClose} title={`Invitar a ${creator?.displayName}`}>
       {campaigns && campaigns.length === 0 ? (
         <EmptyState
-          title="No tienes campanas abiertas"
-          description="Crea una campana para poder invitar a este creador a colaborar."
+          title="No tienes campañas abiertas"
+          description="Crea una campaña para poder invitar a este creador a colaborar."
           action={
             <Link to="/empresa/campanas" className="btn-dark">
-              Crear campana
+              Crear campaña
             </Link>
           }
         />
       ) : (
         <form onSubmit={submit} className="space-y-4">
           <div>
-            <label className="label">Campana</label>
+            <label className="label">Campaña</label>
             <select value={campaignId} onChange={(e) => setCampaignId(e.target.value)} className="field" required>
               {(campaigns || []).map((c) => (
                 <option key={c.id} value={c.id}>
@@ -106,13 +106,13 @@ function InviteModal({ open, onClose, creator, onDone }) {
               value={message}
               onChange={(e) => setMessage(e.target.value)}
               className="field resize-none"
-              placeholder="Cuentale por que encaja con tu marca y que esperas de la colaboracion."
+              placeholder="Cuéntale por qué encaja con tu marca y qué esperas de la colaboración."
             />
           </div>
           {error ? <p className="rounded-xl bg-rose-50 px-3.5 py-2.5 text-[13px] font-semibold text-rose-700">{error}</p> : null}
           <button type="submit" disabled={sending || !campaignId} className="btn-primary w-full !py-3">
             {sending ? <Spinner size={16} /> : <Send size={15} />}
-            Enviar invitacion
+            Enviar invitación
           </button>
         </form>
       )}
@@ -143,7 +143,7 @@ export default function CreatorProfile() {
         <div className="mx-auto max-w-lg px-4 py-24">
           <EmptyState
             title="Creador no encontrado"
-            description="Puede que haya cambiado su nombre de usuario o que ya no este disponible."
+            description="Puede que haya cambiado su nombre de usuario o que ya no esté disponible."
             action={
               <Link to="/descubrir" className="btn-dark">
                 Volver a Descubrir
@@ -159,7 +159,7 @@ export default function CreatorProfile() {
 
   async function toggleSave() {
     if (!isBrand) {
-      show.info('Inicia sesion como empresa para guardar creadores')
+      show.info('Inicia sesión como empresa para guardar creadores')
       return
     }
     try {
@@ -241,7 +241,7 @@ export default function CreatorProfile() {
               <div className="flex shrink-0 gap-2 sm:flex-col">
                 {isBrand ? (
                   <button type="button" onClick={() => setInviteOpen(true)} className="btn-primary flex-1 sm:w-48">
-                    <Send size={15} /> Invitar a campana
+                    <Send size={15} /> Invitar a campaña
                   </button>
                 ) : (
                   <Link to={user ? '/' : '/registro?rol=empresa'} className="btn-primary flex-1 sm:w-48">
@@ -372,7 +372,7 @@ export default function CreatorProfile() {
                 ))}
               </ul>
               <p className="mt-3.5 rounded-xl bg-black/[0.03] px-3 py-2.5 text-[12px] leading-relaxed text-ink/50">
-                Precio de partida. El importe final se acuerda en la campana y queda en garantia hasta que apruebas el
+                Precio de partida. El importe final se acuerda en la campaña y queda en garantía hasta que apruebas el
                 contenido.
               </p>
             </section>
@@ -381,7 +381,7 @@ export default function CreatorProfile() {
               <h2 className="mb-3.5 text-[15px] font-extrabold tracking-tight">Audiencia</h2>
               <dl className="space-y-3">
                 <div className="flex items-center justify-between">
-                  <dt className="text-[13px] font-medium text-ink/55">Pais principal</dt>
+                  <dt className="text-[13px] font-medium text-ink/55">País principal</dt>
                   <dd className="text-[13.5px] font-bold">{c.audience.country}</dd>
                 </div>
                 <div className="flex items-center justify-between">
@@ -425,7 +425,7 @@ export default function CreatorProfile() {
           open={inviteOpen}
           onClose={() => setInviteOpen(false)}
           creator={c}
-          onDone={() => show.success('Invitacion enviada al creador')}
+          onDone={() => show.success('Invitación enviada al creador')}
         />
       ) : null}
 

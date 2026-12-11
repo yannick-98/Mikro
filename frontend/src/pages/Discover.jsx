@@ -17,11 +17,11 @@ const TABS = [
 ]
 
 const SORTS = [
-  { value: 'relevance', label: 'Mas relevantes' },
-  { value: 'followers', label: 'Mas seguidores' },
+  { value: 'relevance', label: 'Más relevantes' },
+  { value: 'followers', label: 'Más seguidores' },
   { value: 'engagement', label: 'Mayor engagement' },
   { value: 'rating', label: 'Mejor valorados' },
-  { value: 'price', label: 'Precio mas bajo' },
+  { value: 'price', label: 'Precio más bajo' },
 ]
 
 const CATEGORY_TONES = {
@@ -178,7 +178,7 @@ function CategoryStrip({ cards, selected, onSelect }) {
             type="button"
             onClick={() => scroller.current?.scrollBy({ left: 320, behavior: 'smooth' })}
             className="absolute right-2 top-1/2 hidden h-9 w-9 -translate-y-1/2 items-center justify-center rounded-xl border border-black/10 bg-white text-ink/50 shadow-card transition hover:text-ink md:flex"
-            aria-label="Ver mas categorias"
+            aria-label="Ver más categorías"
           >
             <ArrowRight size={16} />
           </button>
@@ -214,7 +214,7 @@ function AiSearchModal({ open, onClose, onResults }) {
   return (
     <Modal open={open} onClose={onClose} title="Buscar con IA" width="max-w-2xl">
       <p className="-mt-1 mb-4 text-[14px] leading-relaxed text-ink/60">
-        Escribe lo que necesitas como se lo contarias a un compañero. Interpretamos categoria, ciudad, tamano de
+        Escribe lo que necesitas como se lo contarías a un compañero. Interpretamos categoría, ciudad, tamaño de
         audiencia, plataforma y presupuesto.
       </p>
 
@@ -289,16 +289,16 @@ function BrandCta() {
         <h3 className="text-[21px] font-black leading-tight tracking-tight">
           Las marcas
           <br />
-          buscan talento aqui.
+          buscan talento aquí.
         </h3>
         <p className="mt-2.5 text-[13.5px] leading-relaxed text-white/55">
-          Publica tu campana gratis y recibe candidaturas de creadores en menos de 24 horas.
+          Publica tu campaña gratis y recibe candidaturas de creadores en menos de 24 horas.
         </p>
         <Link
           to="/registro?rol=empresa"
           className="mt-5 inline-flex items-center gap-2 rounded-xl bg-white px-4 py-2.5 text-[13px] font-bold text-ink transition hover:bg-white/90"
         >
-          Registrate como empresa
+          Regístrate como empresa
           <ArrowRight size={15} />
         </Link>
       </div>
@@ -329,7 +329,7 @@ function LiveStats({ stats }) {
       <div className="mt-4 grid grid-cols-2 gap-3 border-t border-black/5 pt-4 text-center">
         <div>
           <p className="text-[17px] font-black">{stats.openCampaigns}</p>
-          <p className="text-[11px] font-semibold text-ink/45">campanas abiertas</p>
+          <p className="text-[11px] font-semibold text-ink/45">campañas abiertas</p>
         </div>
         <div>
           <p className="text-[17px] font-black">{formatNumber(stats.brands)}</p>
@@ -436,7 +436,7 @@ export default function Discover() {
 
   async function toggleSave(creator) {
     if (!isBrand) {
-      show.info('Inicia sesion como empresa para guardar creadores')
+      show.info('Inicia sesión como empresa para guardar creadores')
       return
     }
     setSavingId(creator.id)
@@ -498,7 +498,7 @@ export default function Discover() {
                       <Sparkles size={17} />
                     </div>
                     <div>
-                      <p className="text-[14px] font-extrabold tracking-tight text-ink">Busqueda con IA</p>
+                      <p className="text-[14px] font-extrabold tracking-tight text-ink">Búsqueda con IA</p>
                       <p className="mt-0.5 text-[13px] italic text-ink/55">"{aiResult.query}"</p>
                       <div className="mt-2.5 flex flex-wrap gap-1.5">
                         {aiResult.interpretation.map((i) => (
@@ -516,7 +516,7 @@ export default function Discover() {
                       setFilters(EMPTY_FILTERS)
                     }}
                     className="rounded-lg p-1.5 text-ink/35 transition hover:bg-white hover:text-ink"
-                    aria-label="Quitar busqueda con IA"
+                    aria-label="Quitar búsqueda con IA"
                   >
                     <X size={16} />
                   </button>
@@ -590,7 +590,7 @@ export default function Discover() {
 
             <div className="mb-4 flex items-baseline justify-between">
               <h2 className="text-[19px] font-extrabold tracking-tight">
-                {aiResult ? 'Resultados de tu busqueda' : TABS.find((t) => t.id === tab)?.label}
+                {aiResult ? 'Resultados de tu búsqueda' : TABS.find((t) => t.id === tab)?.label}
               </h2>
               <p className="text-[12.5px] font-semibold text-ink/45">
                 {loading ? 'Buscando...' : `${formatNumber(shown?.total || 0)} creadores encontrados`}
@@ -607,7 +607,7 @@ export default function Discover() {
               <EmptyState
                 icon={Search}
                 title="No hemos encontrado creadores"
-                description="Prueba a quitar algun filtro o a buscar con otras palabras. Tambien puedes describir lo que necesitas con la busqueda por IA."
+                description="Prueba a quitar algún filtro o a buscar con otras palabras. También puedes describir lo que necesitas con la búsqueda por IA."
                 action={
                   <button
                     type="button"
@@ -618,7 +618,7 @@ export default function Discover() {
                     }}
                     className="btn-dark"
                   >
-                    Limpiar busqueda
+                    Limpiar búsqueda
                   </button>
                 }
               />

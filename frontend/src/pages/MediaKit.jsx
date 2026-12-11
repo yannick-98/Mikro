@@ -192,7 +192,7 @@ export default function MediaKit() {
             <Metrica
               valor={resultados.valoracion ? resultados.valoracion.toFixed(1) : '—'}
               etiqueta="Valoración"
-              nota={resultados.valoraciones ? `${resultados.valoraciones} opiniones` : 'sin opiniones aún'}
+              nota={resultados.valoraciones ? `${resultados.valoraciones} ${resultados.valoraciones === 1 ? 'opinión' : 'opiniones'}` : 'sin opiniones aún'}
             />
           </div>
 

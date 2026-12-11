@@ -8,7 +8,7 @@ export default function CreatorDeals() {
   return (
     <DashboardShell
       title="Mis colaboraciones"
-      subtitle="Aqui ves el dinero en garantia, los plazos y las entregas pendientes."
+      subtitle="Aquí ves el dinero en garantía, los plazos y las entregas pendientes."
       nav={CREATOR_NAV}
     >
       <DealsView role="CREATOR" meId={user?.id} />

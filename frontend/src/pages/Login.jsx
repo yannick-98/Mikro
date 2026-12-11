@@ -5,7 +5,7 @@ import { homeFor, useAuth } from '../store/auth'
 import { Logo, Spinner } from '../components/ui'
 
 const DEMO = [
-  { label: 'Empresa', email: 'hola@laespiga.es', icon: Building2, hint: 'Panaderia La Espiga' },
+  { label: 'Empresa', email: 'hola@laespiga.es', icon: Building2, hint: 'Panadería La Espiga' },
   { label: 'Creadora', email: 'martagarcia@creador.mikro.es', icon: UserRound, hint: 'Marta Garcia · Fitness' },
   { label: 'Admin', email: 'admin@mikro.es', icon: Sparkles, hint: 'Backoffice' },
 ]
@@ -43,7 +43,7 @@ export default function Login() {
           <Logo tone="light" />
 
           <h1 className="mt-10 text-[30px] font-black leading-tight tracking-tight">Bienvenido de nuevo</h1>
-          <p className="mt-2 text-[14.5px] text-ink/55">Entra para gestionar tus campanas y colaboraciones.</p>
+          <p className="mt-2 text-[14.5px] text-ink/55">Entra para gestionar tus campañas y colaboraciones.</p>
 
           <form onSubmit={submit} className="mt-8 space-y-4">
             <div>
@@ -63,7 +63,7 @@ export default function Login() {
             </div>
             <div>
               <label className="label" htmlFor="password">
-                Contrasena
+                Contraseña
               </label>
               <input
                 id="password"
@@ -83,12 +83,12 @@ export default function Login() {
 
             <button type="submit" disabled={loading} className="btn-dark w-full !py-3">
               {loading ? <Spinner size={16} /> : null}
-              Iniciar sesion
+              Iniciar sesión
             </button>
           </form>
 
           <div className="mt-8 rounded-2xl border border-black/[0.07] bg-white p-4">
-            <p className="mb-3 text-[12px] font-bold uppercase tracking-wide text-ink/40">Cuentas de demostracion</p>
+            <p className="mb-3 text-[12px] font-bold uppercase tracking-wide text-ink/40">Cuentas de demostración</p>
             <div className="space-y-1.5">
               {DEMO.map((d) => (
                 <button
@@ -108,13 +108,13 @@ export default function Login() {
                 </button>
               ))}
             </div>
-            <p className="mt-3 text-[11.5px] text-ink/40">Contrasena para todas: mikro1234</p>
+            <p className="mt-3 text-[11.5px] text-ink/40">Contraseña para todas: mikro1234</p>
           </div>
 
           <p className="mt-8 text-center text-[13.5px] text-ink/55">
-            No tienes cuenta?{' '}
+            ¿No tienes cuenta?{' '}
             <Link to="/registro" className="font-bold text-brand-600 hover:text-brand-700">
-              Registrate gratis
+              Regístrate gratis
             </Link>
           </p>
         </div>
@@ -134,10 +134,10 @@ export default function Login() {
         <div className="relative flex h-full flex-col justify-end p-14 text-white">
           <blockquote className="max-w-md">
             <p className="text-[27px] font-black leading-snug tracking-tight">
-              "Con 400 euros hicimos mas ruido que con seis meses de anuncios."
+              "Con 400 euros hicimos más ruido que con seis meses de anuncios."
             </p>
             <footer className="mt-5 text-[14px] font-semibold text-white/50">
-              Marina Solis · Panaderia La Espiga, Valencia
+              Marina Solís · Panadería La Espiga, Valencia
             </footer>
           </blockquote>
           <div className="mt-12 grid max-w-md grid-cols-3 gap-6 border-t border-white/10 pt-8">
@@ -147,7 +147,7 @@ export default function Login() {
             </div>
             <div>
               <p className="text-[26px] font-black">12%</p>
-              <p className="text-[12px] font-semibold text-white/45">comision unica</p>
+              <p className="text-[12px] font-semibold text-white/45">comisión única</p>
             </div>
             <div>
               <p className="text-[26px] font-black">24h</p>

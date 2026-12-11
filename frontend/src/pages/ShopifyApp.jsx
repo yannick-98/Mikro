@@ -42,7 +42,7 @@ function useAppBridge() {
           listo: false,
           error: !API_KEY
             ? 'Falta VITE_SHOPIFY_API_KEY al compilar.'
-            : 'Esta pagina tiene que abrirse desde el panel de tu tienda en Shopify.',
+            : 'Esta página tiene que abrirse desde el panel de tu tienda en Shopify.',
         })
       }
       setTimeout(esperar, 100)
@@ -234,7 +234,7 @@ export default function ShopifyApp({ vista = 'panel' }) {
           body: JSON.stringify({ sessionToken }),
         })
         const data = await res.json().catch(() => ({}))
-        if (!res.ok) throw new Error(data.error || 'No se pudo abrir la sesion')
+        if (!res.ok) throw new Error(data.error || 'No se pudo abrir la sesión')
         if (vivo) setSesion(data)
       } catch (e) {
         if (vivo) setError(e.message)

@@ -56,7 +56,7 @@ async function accessToken() {
  * justo nos cuesta el doble de lo que vale la colaboracion.
  */
 export async function paypal(metodo, ruta, cuerpo, requestId) {
-  if (!paypalConfigured()) throw new Error('PayPal no esta configurado en este entorno')
+  if (!paypalConfigured()) throw new Error('PayPal no está configurado en este entorno')
 
   const res = await fetch(`${API()}${ruta}`, {
     method: metodo,
@@ -87,10 +87,10 @@ export async function paypal(metodo, ruta, cuerpo, requestId) {
  */
 const ERRORES = {
   INSUFFICIENT_FUNDS: 'No hay saldo en la cuenta de PayPal para enviar estos pagos',
-  SENDER_RESTRICTED: 'PayPal tiene restringida la cuenta que envia',
-  SENDER_LOCKED: 'La cuenta de PayPal que envia esta bloqueada',
+  SENDER_RESTRICTED: 'PayPal tiene restringida la cuenta que envía',
+  SENDER_LOCKED: 'La cuenta de PayPal que envía está bloqueada',
   AUTHORIZATION_ERROR: 'La cuenta de PayPal no tiene permiso para enviar pagos (Payouts)',
-  USER_BUSINESS_ERROR: 'PayPal no permite esta operacion a esta cuenta',
+  USER_BUSINESS_ERROR: 'PayPal no permite esta operación a esta cuenta',
   VALIDATION_ERROR: 'PayPal ha rechazado los datos del pago',
 }
 

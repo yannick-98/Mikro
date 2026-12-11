@@ -89,7 +89,7 @@ function serializeDeal(deal, viewerRole) {
 /** Comprueba que el usuario participa en la colaboracion. */
 async function loadDealFor(user, id) {
   const deal = await prisma.deal.findUnique({ where: { id }, include: DEAL_INCLUDE })
-  if (!deal) throw notFound('Colaboracion no encontrada')
+  if (!deal) throw notFound('Colaboración no encontrada')
   const isBrand = user.brand && deal.brandId === user.brand.id
   const isCreator = user.creator && deal.creatorId === user.creator.id
   if (!isBrand && !isCreator && user.role !== 'ADMIN') throw forbidden()
@@ -167,9 +167,9 @@ router.post(
   requireAuth,
   asyncHandler(async (req, res) => {
     const { deal, isBrand } = await loadDealFor(req.user, req.params.id)
-    if (!isBrand) throw forbidden('Solo la empresa puede valorar la colaboracion')
+    if (!isBrand) throw forbidden('Solo la empresa puede valorar la colaboración')
     if (!['APPROVED', 'PAID'].includes(deal.status)) {
-      throw badRequest('Solo se puede valorar una colaboracion completada')
+      throw badRequest('Solo se puede valorar una colaboración completada')
     }
     const data = parseBody(reviewSchema, req.body)
 
@@ -182,7 +182,7 @@ router.post(
 
     await notify(deal.creator.userId, {
       kind: 'REVIEW',
-      title: 'Nueva valoracion',
+      title: 'Nueva valoración',
       body: `${deal.brand.companyName} te ha puntuado con ${data.rating}/5`,
       link: '/creador/perfil',
     })
@@ -246,7 +246,7 @@ router.put(
   requireAuth,
   asyncHandler(async (req, res) => {
     const { deal, isCreator } = await loadDealFor(req.user, req.params.id)
-    if (!isCreator) throw forbidden('La direccion la pone el creador')
+    if (!isCreator) throw forbidden('La dirección la pone el creador')
 
     const data = parseBody(
       z.object({
@@ -270,7 +270,7 @@ router.put(
 
     await notify(deal.brand.userId, {
       kind: 'DEAL',
-      title: 'Ya tienes la direccion de envio',
+      title: 'Ya tienes la dirección de envío',
       body: `${deal.creator.displayName} ha indicado donde mandarle el producto.`,
       link: '/empresa/colaboraciones',
     })
@@ -297,9 +297,9 @@ router.post(
     const { deal, isBrand, isCreator } = await loadDealFor(req.user, req.params.id)
 
     if (paso === 'sent') {
-      if (!isBrand) throw forbidden('Solo la empresa marca el envio')
+      if (!isBrand) throw forbidden('Solo la empresa marca el envío')
       if (!deal.shippingAddress) {
-        throw badRequest('El creador todavia no ha indicado su direccion')
+        throw badRequest('El creador todavía no ha indicado su dirección')
       }
       const data = parseBody(
         z.object({
@@ -327,7 +327,7 @@ router.post(
     }
 
     if (!isCreator) throw forbidden('Solo el creador confirma que lo ha recibido')
-    if (deal.shipmentStatus !== 'SENT') throw badRequest('Este envio todavia no consta como enviado')
+    if (deal.shipmentStatus !== 'SENT') throw badRequest('Este envío todavía no consta como enviado')
 
     const updated = await prisma.deal.update({
       where: { id: deal.id },
@@ -360,7 +360,7 @@ router.post(
   asyncHandler(async (req, res) => {
     const { action } = req.params
     const rule = TRANSITIONS[action]
-    if (!rule) throw notFound('Accion no soportada')
+    if (!rule) throw notFound('Acción no soportada')
 
     const { deal, isBrand, isCreator } = await loadDealFor(req.user, req.params.id)
 
@@ -424,7 +424,7 @@ router.post(
       data.notes = req.body.notes || deal.notes
     }
     if (action === 'changes' && !String(req.body?.feedback || '').trim()) {
-      throw badRequest('Di que hay que cambiar: devolver el trabajo sin explicar por que no ayuda a nadie')
+      throw badRequest('Di que hay que cambiar: devolver el trabajo sin explicar por qué no ayuda a nadie')
     }
 
     const updated = await prisma.deal.update({ where: { id: deal.id }, data })
@@ -555,13 +555,13 @@ router.post(
     }
 
     const NOTICES = {
-      fund: ['Fondos depositados', 'La empresa ha depositado el importe en garantia. Ya puedes empezar.'],
-      start: ['Colaboracion en marcha', 'El creador ha empezado a trabajar.'],
-      submit: ['Contenido entregado', 'Revisa el contenido y aprueba la colaboracion.'],
+      fund: ['Fondos depositados', 'La empresa ha depositado el importe en garantía. Ya puedes empezar.'],
+      start: ['Colaboración en marcha', 'El creador ha empezado a trabajar.'],
+      submit: ['Contenido entregado', 'Revisa el contenido y aprueba la colaboración.'],
       approve: ['Contenido aprobado', 'La empresa ha aprobado tu trabajo.'],
-      changes: ['Te piden cambios', 'La empresa ha revisado el contenido y pide algun ajuste.'],
+      changes: ['Te piden cambios', 'La empresa ha revisado el contenido y pide algún ajuste.'],
       release: ['Pago liberado', 'El importe se ha enviado al creador.'],
-      cancel: ['Colaboracion cancelada', 'La colaboracion se ha cancelado.'],
+      cancel: ['Colaboración cancelada', 'La colaboración se ha cancelado.'],
     }
     const [title, body] = NOTICES[action]
     const targetUserId = isBrand ? deal.creator.userId : deal.brand.userId

@@ -64,7 +64,7 @@ function NotificationBell({ dark }) {
           <div className="border-b border-black/5 px-4 py-3 text-sm font-bold">Notificaciones</div>
           <div className="max-h-96 overflow-y-auto">
             {data.items.length === 0 ? (
-              <p className="px-4 py-8 text-center text-sm text-ink/45">No tienes avisos todavia.</p>
+              <p className="px-4 py-8 text-center text-sm text-ink/45">No tienes avisos todavía.</p>
             ) : (
               data.items.map((n) => (
                 <Link
@@ -102,7 +102,7 @@ function UserMenu({ dark }) {
     user.role === 'BRAND'
       ? [
           { to: '/empresa', label: 'Panel de empresa' },
-          { to: '/empresa/campanas', label: 'Mis campanas' },
+          { to: '/empresa/campanas', label: 'Mis campañas' },
           { to: '/empresa/colaboraciones', label: 'Colaboraciones' },
           { to: '/empresa/guardados', label: 'Creadores guardados' },
           { to: '/empresa/perfil', label: 'Datos de la empresa' },
@@ -161,7 +161,7 @@ function UserMenu({ dark }) {
             }}
             className="flex w-full items-center gap-2 border-t border-black/5 px-4 py-3 text-[13px] font-semibold text-rose-600 transition hover:bg-rose-50"
           >
-            <LogOut size={15} /> Cerrar sesion
+            <LogOut size={15} /> Cerrar sesión
           </button>
         </div>
       ) : null}
@@ -260,13 +260,13 @@ export function Header({ transparent = false }) {
                     : 'border-black/10 text-ink hover:bg-black/[0.04]',
                 )}
               >
-                Iniciar sesion
+                Iniciar sesión
               </Link>
               <Link
                 to="/registro"
                 className="group inline-flex items-center gap-1.5 rounded-xl bg-brand-600 px-4 py-2 text-[13px] font-bold text-white transition hover:bg-brand-700"
               >
-                Registrate
+                Regístrate
                 <svg width="13" height="13" viewBox="0 0 24 24" fill="none" className="transition-transform group-hover:translate-x-0.5">
                   <path d="M5 12h13M13 6l6 6-6 6" stroke="currentColor" strokeWidth="2.6" strokeLinecap="round" strokeLinejoin="round" />
                 </svg>
@@ -278,7 +278,7 @@ export function Header({ transparent = false }) {
             type="button"
             onClick={() => setMobileOpen((o) => !o)}
             className={clsx('rounded-xl p-2 transition lg:hidden', dark ? 'text-white' : 'text-ink')}
-            aria-label="Menu"
+            aria-label="Menú"
           >
             {mobileOpen ? <X size={20} /> : <Menu size={20} />}
           </button>
@@ -313,13 +313,13 @@ export function Footer() {
       links: [
         { to: '/descubrir', label: 'Descubrir creadores' },
         { to: '/rankings', label: 'Rankings' },
-        { to: '/recursos', label: 'Guias y plantillas' },
+        { to: '/recursos', label: 'Guías y plantillas' },
       ],
     },
     {
       title: 'Recursos',
       links: [
-        { to: '/recursos', label: 'Guias y plantillas' },
+        { to: '/recursos', label: 'Guías y plantillas' },
         { to: '/analisis-web', label: 'Analiza tu web gratis' },
         { to: '/recursos#precios', label: 'Tarifas orientativas' },
         { to: '/recursos#legal', label: 'Publicidad y ley' },
@@ -346,7 +346,7 @@ export function Footer() {
             <p className="mt-4 max-w-xs text-sm leading-relaxed text-ink/55">
               El marketplace que conecta pymes con micro-influencers. Publicidad que se nota, a precio de pyme.
             </p>
-            <p className="mt-5 text-[13px] font-semibold text-ink/40">Hecho en Espana</p>
+            <p className="mt-5 text-[13px] font-semibold text-ink/40">Hecho en España</p>
           </div>
 
           {columns.map((col) => (
@@ -366,7 +366,7 @@ export function Footer() {
         </div>
 
         <div className="mt-12 flex flex-col items-start justify-between gap-3 border-t border-black/[0.07] pt-6 sm:flex-row sm:items-center">
-          <p className="text-[13px] text-ink/45">© {year} Mikro. Proyecto de demostracion.</p>
+          <p className="text-[13px] text-ink/45">© {year} Mikro. Proyecto de demostración.</p>
           <p className="text-[13px] text-ink/45">Los datos mostrados son ficticios.</p>
         </div>
       </div>

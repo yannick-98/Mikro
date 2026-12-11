@@ -44,14 +44,14 @@ export const ESTADOS = {
 
 export const MOTIVOS = {
   UNCLAIMED:
-    'El creador todavia no ha reclamado el pago: PayPal le avisa por correo y tiene 30 dias',
+    'El creador todavía no ha reclamado el pago: PayPal le avisa por correo y tiene 30 días',
   RECEIVER_UNREGISTERED: 'Ese correo no tiene cuenta de PayPal',
-  RECEIVER_ACCOUNT_LOCKED: 'La cuenta de PayPal del creador esta bloqueada',
-  RECEIVER_UNCONFIRMED: 'La cuenta de PayPal del creador no esta confirmada',
-  RECEIVER_COUNTRY_NOT_ALLOWED: 'PayPal no permite enviar dinero a ese pais',
-  RECEIVER_YOUR_OWN_ACCOUNT: 'Ese correo es el de la propia cuenta que envia',
+  RECEIVER_ACCOUNT_LOCKED: 'La cuenta de PayPal del creador está bloqueada',
+  RECEIVER_UNCONFIRMED: 'La cuenta de PayPal del creador no está confirmada',
+  RECEIVER_COUNTRY_NOT_ALLOWED: 'PayPal no permite enviar dinero a ese país',
+  RECEIVER_YOUR_OWN_ACCOUNT: 'Ese correo es el de la propia cuenta que envía',
   CURRENCY_NOT_SUPPORTED_FOR_RECEIVER: 'La cuenta del creador no admite euros',
-  AMOUNT_LIMIT_EXCEEDED: 'El importe supera el limite de PayPal para esa cuenta',
+  AMOUNT_LIMIT_EXCEEDED: 'El importe supera el límite de PayPal para esa cuenta',
 }
 
 /**
@@ -62,7 +62,7 @@ export const MOTIVOS = {
  */
 export async function encolarPago(deal, creator) {
   if (!creator.paypalEmail) {
-    throw new Error('El creador todavia no ha dicho a que cuenta de PayPal quiere cobrar')
+    throw new Error('El creador todavía no ha dicho a qué cuenta de PayPal quiere cobrar')
   }
 
   const yaHay = await prisma.payment.findFirst({
@@ -126,13 +126,13 @@ export async function enviarLote({ limite = 200 } = {}) {
     sender_batch_header: {
       sender_batch_id: loteId,
       email_subject: 'Ya tienes tu pago de Mikro',
-      email_message: 'El importe de tu colaboracion. Gracias por el trabajo.',
+      email_message: 'El importe de tu colaboración. Gracias por el trabajo.',
     },
     items: pagos.map((p) => ({
       recipient_type: 'EMAIL',
       receiver: p.paypalEmail,
       amount: { value: aImporte(p.amount), currency: MONEDA },
-      note: `Mikro · colaboracion ${p.dealId}`,
+      note: `Mikro · colaboración ${p.dealId}`,
       sender_item_id: p.id,
     })),
   }

@@ -88,7 +88,7 @@ export default function CampaignDetail() {
 
   if (loading) {
     return (
-      <DashboardShell title="Campana" nav={BRAND_NAV}>
+      <DashboardShell title="Campaña" nav={BRAND_NAV}>
         <div className="flex justify-center py-20">
           <Spinner size={26} className="text-brand-600" />
         </div>
@@ -99,8 +99,8 @@ export default function CampaignDetail() {
   const c = data?.campaign
   if (!c) {
     return (
-      <DashboardShell title="Campana" nav={BRAND_NAV}>
-        <EmptyState title="Campana no encontrada" action={<Link to="/empresa/campanas" className="btn-dark">Volver</Link>} />
+      <DashboardShell title="Campaña" nav={BRAND_NAV}>
+        <EmptyState title="Campaña no encontrada" action={<Link to="/empresa/campanas" className="btn-dark">Volver</Link>} />
       </DashboardShell>
     )
   }
@@ -109,7 +109,7 @@ export default function CampaignDetail() {
     setBusy(true)
     try {
       await api.acceptApplication(application.id, application.proposedFee)
-      show.success(`Colaboracion creada con ${application.creator.displayName}`)
+      show.success(`Colaboración creada con ${application.creator.displayName}`)
       reload()
     } catch (e) {
       show.error(e.message)
@@ -132,7 +132,7 @@ export default function CampaignDetail() {
   }
 
   async function removeCampaign() {
-    if (!window.confirm('Seguro que quieres eliminar esta campana? Se perderan sus candidaturas.')) return
+    if (!window.confirm('¿Seguro que quieres eliminar esta campaña? Se perderán sus candidaturas.')) return
     try {
       await api.deleteCampaign(c.id)
       navigate('/empresa/campanas')
@@ -144,7 +144,7 @@ export default function CampaignDetail() {
   async function changeStatus(status) {
     try {
       await api.updateCampaign(c.id, { status })
-      show.success(status === 'OPEN' ? 'Campana reabierta' : 'Campana cerrada a nuevas candidaturas')
+      show.success(status === 'OPEN' ? 'Campaña reabierta' : 'Campaña cerrada a nuevas candidaturas')
       reload()
     } catch (e) {
       show.error(e.message)
@@ -157,7 +157,7 @@ export default function CampaignDetail() {
   return (
     <DashboardShell
       title={c.title}
-      subtitle={`${c.category} · ${c.targetCity || 'Toda Espana'}`}
+      subtitle={`${c.category} · ${c.targetCity || 'Toda España'}`}
       nav={BRAND_NAV}
       actions={
         <>
@@ -166,7 +166,7 @@ export default function CampaignDetail() {
           </Link>
           {c.status === 'OPEN' ? (
             <button type="button" onClick={() => changeStatus('CLOSED')} className="btn-ghost">
-              Cerrar campana
+              Cerrar campaña
             </button>
           ) : (
             <button type="button" onClick={() => changeStatus('OPEN')} className="btn-ghost">
@@ -197,8 +197,8 @@ export default function CampaignDetail() {
             data.applications.length === 0 ? (
               <EmptyState
                 icon={Users}
-                title="Todavia no hay candidaturas"
-                description="Las campanas suelen recibir las primeras candidaturas en menos de 24 horas. Tambien puedes invitar tu a creadores concretos."
+                title="Todavía no hay candidaturas"
+                description="Las campañas suelen recibir las primeras candidaturas en menos de 24 horas. También puedes invitar tú a creadores concretos."
                 action={
                   <button type="button" onClick={() => setTab('recommended')} className="btn-dark">
                     Ver recomendados
@@ -230,7 +230,7 @@ export default function CampaignDetail() {
               <div className="flex items-start gap-3 rounded-2xl border border-brand-200 bg-brand-50/60 p-4">
                 <Sparkles size={18} className="mt-0.5 shrink-0 text-brand-600" />
                 <p className="text-[13.5px] leading-relaxed text-ink/65">
-                  Estos perfiles son los que mejor encajan con tu brief segun categoria, ciudad, tamano de audiencia y
+                  Estos perfiles son los que mejor encajan con tu brief según categoría, ciudad, tamaño de audiencia y
                   presupuesto. Invitarles no tiene coste.
                 </p>
               </div>
@@ -301,7 +301,7 @@ export default function CampaignDetail() {
             campaign={c}
             onDone={() => {
               setInvite(null)
-              show.success('Invitacion enviada')
+              show.success('Invitación enviada')
               reload()
             }}
             onError={(m) => show.error(m)}
@@ -317,7 +317,7 @@ export default function CampaignDetail() {
 function InviteForm({ creator, campaign, onDone, onError }) {
   const [fee, setFee] = useState(creator.rates?.post || campaign.budgetMax)
   const [message, setMessage] = useState(
-    `Hola ${creator.displayName.split(' ')[0]}, nos encaja mucho tu perfil para "${campaign.title}". Te contamos los detalles?`,
+    `Hola ${creator.displayName.split(' ')[0]}, nos encaja mucho tu perfil para "${campaign.title}". ¿Te contamos los detalles?`,
   )
   const [sending, setSending] = useState(false)
 
@@ -340,7 +340,7 @@ function InviteForm({ creator, campaign, onDone, onError }) {
         <label className="label">Importe propuesto (EUR)</label>
         <input type="number" min={0} value={fee} onChange={(e) => setFee(e.target.value)} className="field" required />
         <p className="mt-1.5 text-[12px] text-ink/45">
-          Presupuesto de la campana: {formatEuro(campaign.budgetMin)} – {formatEuro(campaign.budgetMax)}
+          Presupuesto de la campaña: {formatEuro(campaign.budgetMin)} – {formatEuro(campaign.budgetMax)}
         </p>
       </div>
       <div>
@@ -349,7 +349,7 @@ function InviteForm({ creator, campaign, onDone, onError }) {
       </div>
       <button type="submit" disabled={sending} className="btn-primary w-full !py-3">
         {sending ? <Spinner size={16} /> : <Send size={15} />}
-        Enviar invitacion
+        Enviar invitación
       </button>
     </form>
   )

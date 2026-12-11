@@ -55,7 +55,7 @@ export default function Admin() {
         <header className="mb-6 flex flex-wrap items-start justify-between gap-4">
           <div>
             <h1 className="text-[26px] font-black tracking-tight">Backoffice</h1>
-            <p className="mt-1 text-[14.5px] text-ink/55">Estado del marketplace y verificacion de perfiles.</p>
+            <p className="mt-1 text-[14.5px] text-ink/55">Estado del marketplace y verificación de perfiles.</p>
           </div>
           <button type="button" onClick={recompute} className="btn-dark">
             <RefreshCw size={15} /> Recalcular ranking
@@ -79,7 +79,7 @@ export default function Admin() {
                 accent="bg-amber-50 text-amber-600"
               />
               <StatCard
-                label="Ingresos por comision"
+                label="Ingresos por comisión"
                 value={formatEuro(data.stats.revenue)}
                 sub="12% sobre pagos liberados"
                 icon={Star}
@@ -93,12 +93,12 @@ export default function Admin() {
             <section className="card p-6">
               <h2 className="text-[16px] font-extrabold tracking-tight">Perfiles pendientes de verificar</h2>
               <p className="mt-1 text-[13.5px] text-ink/55">
-                Ordenados por puntuacion. Verificar mejora su posicion y da confianza a las marcas.
+                Ordenados por puntuación. Verificar mejora su posición y da confianza a las marcas.
               </p>
 
               <div className="mt-5 space-y-2.5">
                 {data.pendingVerification.length === 0 ? (
-                  <p className="py-8 text-center text-[14px] text-ink/45">No queda ningun perfil por revisar.</p>
+                  <p className="py-8 text-center text-[14px] text-ink/45">No queda ningún perfil por revisar.</p>
                 ) : (
                   data.pendingVerification.map((c) => (
                     <div

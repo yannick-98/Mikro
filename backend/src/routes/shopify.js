@@ -37,15 +37,15 @@ const signShopToken = (shopDomain) =>
 const requireShop = asyncHandler(async (req, _res, next) => {
   const header = req.get('Authorization') || ''
   const token = header.startsWith('Bearer ') ? header.slice(7) : null
-  if (!token) throw unauthorized('Falta la sesion de la tienda')
+  if (!token) throw unauthorized('Falta la sesión de la tienda')
 
   let payload
   try {
     payload = jwt.verify(token, SECRET())
   } catch {
-    throw unauthorized('La sesion de la tienda ha caducado')
+    throw unauthorized('La sesión de la tienda ha caducado')
   }
-  if (payload.kind !== 'shopify' || !toShopDomain(payload.shop)) throw unauthorized('Sesion no valida')
+  if (payload.kind !== 'shopify' || !toShopDomain(payload.shop)) throw unauthorized('Sesión no válida')
 
   const shop = await prisma.shopifyShop.findUnique({
     where: { domain: payload.shop },
@@ -124,7 +124,7 @@ const publicShop = (shop) => ({
 router.post(
   '/session',
   asyncHandler(async (req, res) => {
-    if (!shopifyConfigured()) throw badRequest('La app de Shopify no esta configurada en este entorno')
+    if (!shopifyConfigured()) throw badRequest('La app de Shopify no está configurada en este entorno')
 
     const { sessionToken } = parseBody(z.object({ sessionToken: z.string().min(20) }), req.body)
 
@@ -194,14 +194,14 @@ router.post(
       include: { brand: true },
     })
     if (!user || !(await verifyPassword(password, user.passwordHash))) {
-      throw unauthorized('Email o contrasena incorrectos')
+      throw unauthorized('Email o contraseña incorrectos')
     }
     if (user.role !== 'BRAND' || !user.brand) throw forbidden('Esa cuenta no es de empresa')
 
     const ocupada = await prisma.shopifyShop.findFirst({
       where: { brandId: user.brand.id, NOT: { id: req.shop.id } },
     })
-    if (ocupada) throw badRequest(`Esa cuenta ya esta vinculada a ${ocupada.domain}`)
+    if (ocupada) throw badRequest(`Esa cuenta ya está vinculada a ${ocupada.domain}`)
 
     const shop = await prisma.shopifyShop.update({
       where: { id: req.shop.id },
@@ -242,7 +242,7 @@ router.get(
   requireLinked,
   asyncHandler(async (req, res) => {
     const campaign = await prisma.campaign.findUnique({ where: { id: req.params.id } })
-    if (!campaign || campaign.brandId !== req.shop.brandId) throw notFound('Esa campana no es de esta tienda')
+    if (!campaign || campaign.brandId !== req.shop.brandId) throw notFound('Esa campaña no es de esta tienda')
 
     const seleccion = { id: true, handle: true, displayName: true, avatarUrl: true, category: true }
     const [deals, applications] = await Promise.all([
@@ -365,7 +365,7 @@ router.post(
     )
 
     const campaign = await prisma.campaign.findUnique({ where: { id: data.campaignId } })
-    if (!campaign || campaign.brandId !== req.shop.brandId) throw notFound('Esa campana no es de esta tienda')
+    if (!campaign || campaign.brandId !== req.shop.brandId) throw notFound('Esa campaña no es de esta tienda')
 
     const creator = data.creatorId
       ? await prisma.creator.findUnique({ where: { id: data.creatorId } })
@@ -389,7 +389,7 @@ router.post(
       discountType === 'FREE_SHIPPING'
         ? 0
         : (data.percentage ?? (campaign.discountPct || req.shop.defaultPercentage))
-    if (data.code && code.length < 3) throw badRequest('El codigo necesita al menos 3 letras o numeros')
+    if (data.code && code.length < 3) throw badRequest('El código necesita al menos 3 letras o números')
 
     // El destino se valida antes de crear nada en Shopify: un enlace mal
     // escrito no deberia dejar un descuento suelto en la tienda.
@@ -405,7 +405,7 @@ router.post(
     const repetido = await prisma.shopifyAttribution.findFirst({
       where: { shopId: req.shop.id, code },
     })
-    if (repetido) throw conflict(`El codigo ${code} ya esta en uso en esta tienda`)
+    if (repetido) throw conflict(`El código ${code} ya está en uso en esta tienda`)
 
     const discountGid = await createDiscount(req.shop.domain, {
       code,
@@ -457,7 +457,7 @@ router.patch(
     )
 
     const attribution = await prisma.shopifyAttribution.findUnique({ where: { id: req.params.id } })
-    if (!attribution || attribution.shopId !== req.shop.id) throw notFound('Ese codigo no existe')
+    if (!attribution || attribution.shopId !== req.shop.id) throw notFound('Ese código no existe')
 
     let landingPath = null
     try {
@@ -485,7 +485,7 @@ router.post(
   requireLinked,
   asyncHandler(async (req, res) => {
     const attribution = await prisma.shopifyAttribution.findUnique({ where: { id: req.params.id } })
-    if (!attribution || attribution.shopId !== req.shop.id) throw notFound('Ese codigo no existe')
+    if (!attribution || attribution.shopId !== req.shop.id) throw notFound('Ese código no existe')
 
     if (attribution.discountGid) {
       try {
@@ -582,7 +582,7 @@ router.patch(
     const cambios = {}
     if (data.codePrefix !== undefined) {
       const prefijo = normalizeCode(data.codePrefix)
-      if (prefijo.length < 2) throw badRequest('El prefijo necesita al menos 2 letras o numeros')
+      if (prefijo.length < 2) throw badRequest('El prefijo necesita al menos 2 letras o números')
       cambios.codePrefix = prefijo
     }
     if (data.defaultPercentage !== undefined) cambios.defaultPercentage = data.defaultPercentage

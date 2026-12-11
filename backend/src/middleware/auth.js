@@ -35,7 +35,7 @@ export function requireRole(...roles) {
   return (req, _res, next) => {
     if (!req.user) return next(unauthorized())
     if (!roles.includes(req.user.role)) {
-      return next(forbidden(`Esta seccion es solo para: ${roles.join(', ')}`))
+      return next(forbidden(`Esta sección es solo para: ${roles.join(', ')}`))
     }
     next()
   }

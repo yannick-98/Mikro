@@ -11,7 +11,7 @@ import { validarOferta } from '../services/pay.js'
 const router = Router()
 
 const campaignSchema = z.object({
-  title: z.string().min(4, 'Ponle un titulo a la campana'),
+  title: z.string().min(4, 'Ponle un título a la campaña'),
   brief: z.string().min(20, 'Describe el brief con al menos 20 caracteres'),
   category: z.string().min(2),
   deliverables: z.string().min(2),
@@ -91,7 +91,7 @@ router.get(
 
     const where = {}
     if (mine === 'true') {
-      if (!req.user?.brand) throw forbidden('Solo las empresas tienen campanas propias')
+      if (!req.user?.brand) throw forbidden('Solo las empresas tienen campañas propias')
       where.brandId = req.user.brand.id
       if (status && status !== 'ALL') where.status = status
     } else {
@@ -151,7 +151,7 @@ router.get(
         _count: { select: { applications: true, deals: true } },
       },
     })
-    if (!campaign) throw notFound('Campana no encontrada')
+    if (!campaign) throw notFound('Campaña no encontrada')
 
     const isOwner = req.user?.brand?.id === campaign.brandId
     let applications = []
@@ -190,7 +190,7 @@ router.get(
   requireRole('BRAND'),
   asyncHandler(async (req, res) => {
     const campaign = await prisma.campaign.findUnique({ where: { id: req.params.id } })
-    if (!campaign) throw notFound('Campana no encontrada')
+    if (!campaign) throw notFound('Campaña no encontrada')
     if (campaign.brandId !== req.user.brand.id) throw forbidden()
 
     const criteria = {
@@ -228,7 +228,7 @@ router.post(
   requireRole('BRAND'),
   asyncHandler(async (req, res) => {
     const data = parseBody(campaignSchema, req.body)
-    if (data.budgetMax < data.budgetMin) throw badRequest('El presupuesto maximo no puede ser menor que el minimo')
+    if (data.budgetMax < data.budgetMin) throw badRequest('El presupuesto máximo no puede ser menor que el mínimo')
 
     const oferta = await comprobarOferta(req.user.brand.id, data)
 
@@ -252,7 +252,7 @@ router.patch(
   requireRole('BRAND'),
   asyncHandler(async (req, res) => {
     const existing = await prisma.campaign.findUnique({ where: { id: req.params.id } })
-    if (!existing) throw notFound('Campana no encontrada')
+    if (!existing) throw notFound('Campaña no encontrada')
     if (existing.brandId !== req.user.brand.id) throw forbidden()
 
     const data = parseBody(campaignSchema.partial(), req.body)
@@ -298,7 +298,7 @@ router.delete(
   requireRole('BRAND'),
   asyncHandler(async (req, res) => {
     const existing = await prisma.campaign.findUnique({ where: { id: req.params.id } })
-    if (!existing) throw notFound('Campana no encontrada')
+    if (!existing) throw notFound('Campaña no encontrada')
     if (existing.brandId !== req.user.brand.id) throw forbidden()
     await prisma.campaign.delete({ where: { id: req.params.id } })
     res.json({ ok: true })
@@ -312,7 +312,7 @@ router.post(
   asyncHandler(async (req, res) => {
     const { creatorId, message, fee } = req.body || {}
     const campaign = await prisma.campaign.findUnique({ where: { id: req.params.id } })
-    if (!campaign) throw notFound('Campana no encontrada')
+    if (!campaign) throw notFound('Campaña no encontrada')
     if (campaign.brandId !== req.user.brand.id) throw forbidden()
 
     const creator = await prisma.creator.findUnique({ where: { id: creatorId }, include: { user: true } })
@@ -332,7 +332,7 @@ router.post(
 
     await notify(creator.userId, {
       kind: 'INVITATION',
-      title: `Invitacion a "${campaign.title}"`,
+      title: `Invitación a "${campaign.title}"`,
       body: `${req.user.brand.companyName} quiere colaborar contigo`,
       link: '/creador/oportunidades',
     })
